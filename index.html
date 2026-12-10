@@ -1,0 +1,403 @@
+
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PRASHANT STORE — Apps, Movies & Games Hub</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#05070e',
+            navy: {
+              950: '#070b16',
+              900: '#0b1021',
+              800: '#111830',
+              700: '#192342',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --accent-from: #3b82f6;
+      --accent-to: #8b5cf6;
+      --accent-glow: rgba(59, 130, 246, 0.25);
+    }
+
+    body[data-theme="cyber"] {
+      --accent-from: #06b6d4;
+      --accent-to: #6366f1;
+      --accent-glow: rgba(6, 182, 212, 0.25);
+    }
+
+    body[data-theme="royal"] {
+      --accent-from: #8b5cf6;
+      --accent-to: #ec4899;
+      --accent-glow: rgba(139, 92, 246, 0.25);
+    }
+
+    body {
+      background-color: #05070e;
+      color: #f8fafc;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .brand-gradient {
+      background: linear-gradient(135deg, var(--accent-from), var(--accent-to));
+    }
+
+    .brand-text-gradient {
+      background: linear-gradient(135deg, var(--accent-from), var(--accent-to));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand-glow {
+      box-shadow: 0 10px 30px -10px var(--accent-glow);
+    }
+
+    .glass-nav {
+      background: rgba(5, 7, 14, 0.84);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    .store-card {
+      background: linear-gradient(180deg, rgba(17, 24, 48, 0.72) 0%, rgba(11, 16, 33, 0.92) 100%);
+      border: 1px solid rgba(148, 163, 184, 0.1);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .store-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(99, 102, 241, 0.45);
+      box-shadow: 0 18px 36px -14px rgba(0, 0, 0, 0.7), 0 0 24px -6px var(--accent-glow);
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: #070b16;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #1e293b;
+      border-radius: 9999px;
+    }
+
+    @keyframes fadeInScale {
+      from { opacity: 0; transform: scale(0.97) translateY(6px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-modal {
+      animation: fadeInScale 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
+</head>
+<body data-theme="cosmic" class="min-h-screen flex flex-col selection:bg-blue-500/30 selection:text-blue-200">
+
+  <!-- ===================================================================== -->
+  <!-- TOP NAVIGATION BAR                                                    -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 glass-nav border-b border-slate-800/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-18 flex items-center justify-between gap-3">
+      <!-- Brand Logo & Name -->
+      <button type="button" onclick="navigateTo('home')" class="flex items-center gap-3 text-left group focus:outline-none">
+        <div id="navLogoContainer" class="w-10 h-10 rounded-xl brand-gradient flex items-center justify-center text-white font-display font-extrabold text-lg shadow-lg brand-glow group-hover:scale-105 transition-transform overflow-hidden shrink-0">
+          <span>P</span>
+        </div>
+        <div>
+          <span id="navBrandName" class="font-display font-extrabold text-lg sm:text-xl tracking-tight text-white block leading-none">
+            PRASHANT STORE
+          </span>
+          <span class="text-[11px] font-medium text-slate-400 tracking-wider uppercase hidden sm:block mt-0.5">
+            Apps • Movies • Games
+          </span>
+        </div>
+      </button>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden md:flex items-center gap-1.5 bg-navy-900/90 border border-slate-800/80 p-1.5 rounded-2xl">
+        <button type="button" data-nav="home" onclick="navigateTo('home')" class="nav-pill px-4 py-1.5 rounded-xl text-sm font-medium transition-all">
+          Home
+        </button>
+        <button type="button" data-nav="app" onclick="navigateTo('app')" class="nav-pill px-4 py-1.5 rounded-xl text-sm font-medium transition-all">
+          Apps
+        </button>
+        <button type="button" data-nav="movie" onclick="navigateTo('movie')" class="nav-pill px-4 py-1.5 rounded-xl text-sm font-medium transition-all">
+          Movies
+        </button>
+        <button type="button" data-nav="game" onclick="navigateTo('game')" class="nav-pill px-4 py-1.5 rounded-xl text-sm font-medium transition-all">
+          Games
+        </button>
+      </nav>
+
+      <!-- Right Action Controls: Search + Admin Panel + Mobile Hamburger -->
+      <div class="flex items-center gap-2 sm:gap-2.5">
+        <button type="button" onclick="focusGlobalSearch()" aria-label="Search Catalog" class="p-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 border border-slate-800 text-slate-300 hover:text-white transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path stroke-linecap="round" d="m21 21-4.35-4.35"></path>
+          </svg>
+        </button>
+
+        <button id="navAdminBtn" type="button" onclick="navigateTo('admin')" class="flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 border border-slate-700/80 text-xs sm:text-sm font-semibold text-white transition-all">
+          <svg class="w-4 h-4 text-blue-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+          </svg>
+          <span id="navAdminLabel">Admin Panel</span>
+          <span id="adminOnlineBadge" class="hidden w-2 h-2 rounded-full bg-emerald-400"></span>
+        </button>
+
+        <!-- Mobile Menu Toggle -->
+        <button id="mobileMenuBtn" type="button" onclick="toggleMobileMenu()" aria-label="Toggle Menu" class="md:hidden p-2.5 rounded-xl bg-navy-900 border border-slate-800 text-slate-200">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Dropdown -->
+    <div id="mobileMenuDrawer" class="hidden md:hidden border-t border-slate-800/80 bg-navy-950 px-4 py-3 space-y-1.5">
+      <button type="button" data-nav="home" onclick="navigateTo('home'); toggleMobileMenu(false)" class="nav-pill-mobile w-full text-left px-4 py-2.5 rounded-xl text-sm font-medium">Home</button>
+      <button type="button" data-nav="app" onclick="navigateTo('app'); toggleMobileMenu(false)" class="nav-pill-mobile w-full text-left px-4 py-2.5 rounded-xl text-sm font-medium">Apps</button>
+      <button type="button" data-nav="movie" onclick="navigateTo('movie'); toggleMobileMenu(false)" class="nav-pill-mobile w-full text-left px-4 py-2.5 rounded-xl text-sm font-medium">Movies</button>
+      <button type="button" data-nav="game" onclick="navigateTo('game'); toggleMobileMenu(false)" class="nav-pill-mobile w-full text-left px-4 py-2.5 rounded-xl text-sm font-medium">Games</button>
+    </div>
+  </header>
+
+  <!-- Global Notification Toast -->
+  <div id="globalToast" class="hidden fixed bottom-5 right-5 z-50 max-w-sm rounded-2xl bg-navy-800 border border-blue-500/40 shadow-2xl px-4 py-3 text-sm text-white flex items-center gap-3 animate-modal">
+    <span id="globalToastIcon" class="w-2.5 h-2.5 rounded-full bg-blue-400 shrink-0"></span>
+    <span id="globalToastText" class="leading-snug">Notification</span>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN APPLICATION CONTAINER                                            -->
+  <!-- ===================================================================== -->
+  <main class="flex-1">
+
+    <!-- =================================================================== -->
+    <!-- VIEW 1: PUBLIC STOREFRONT (HOME / APPS / MOVIES / GAMES)            -->
+    <!-- =================================================================== -->
+    <div id="storefrontView" class="pb-16">
+
+      <!-- Hero Section (Shown on Home, Compact Banner on Sub-tabs) -->
+      <section id="heroSection" class="relative overflow-hidden border-b border-slate-800/60">
+        <!-- Ambient Gradient Orbs -->
+        <div class="pointer-events-none absolute -top-28 left-1/2 -translate-x-1/2 w-[680px] h-[340px] rounded-full opacity-25 blur-3xl brand-gradient"></div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-12 sm:pt-14 sm:pb-16 text-center">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-navy-900/90 border border-slate-700/70 text-xs font-medium text-blue-300 mb-5">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span>Direct Google Drive Links • Free & Instant Access</span>
+          </div>
+
+          <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl tracking-tight text-white max-w-4xl mx-auto leading-[1.12]">
+            Welcome to <span id="heroBrandName" class="brand-text-gradient">PRASHANT STORE</span>
+          </h1>
+          <p class="mt-4 text-sm sm:text-lg text-slate-400 max-w-2xl mx-auto leading-relaxed">
+            Discover curated Android apps, blockbuster HD movies, and high-octane games with fast, direct Google Drive downloads — zero registration required.
+          </p>
+
+          <!-- Integrated Instant Search Bar -->
+          <div class="mt-8 max-w-2xl mx-auto">
+            <div class="relative flex items-center bg-navy-900/95 border border-slate-700/80 focus-within:border-blue-500 rounded-2xl p-1.5 shadow-xl">
+              <svg class="w-5 h-5 text-slate-400 ml-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path stroke-linecap="round" d="m21 21-4.35-4.35"></path>
+              </svg>
+              <input id="globalSearchInput" type="text" placeholder="Search apps, movies, games, language, or category..." class="w-full bg-transparent px-3.5 py-2.5 text-sm sm:text-base text-white placeholder-slate-500 focus:outline-none" />
+              <button id="clearSearchBtn" type="button" onclick="clearSearch()" class="hidden px-2.5 py-1 text-xs font-medium text-slate-400 hover:text-white">
+                Clear
+              </button>
+              <button type="button" onclick="document.getElementById('catalogAnchor').scrollIntoView({ behavior: 'smooth' })" class="px-5 py-2.5 rounded-xl brand-gradient text-white text-xs sm:text-sm font-semibold shadow-md hover:opacity-95 transition-opacity shrink-0">
+                Explore
+              </button>
+            </div>
+          </div>
+
+          <!-- Quick Stats Row -->
+          <div class="mt-8 flex flex-wrap items-center justify-center gap-4 sm:gap-8 text-xs sm:text-sm text-slate-400">
+            <div class="flex items-center gap-2">
+              <span id="heroStatApps" class="font-display font-bold text-white text-base">0</span>
+              <span>Apps</span>
+            </div>
+            <span class="text-slate-700">•</span>
+            <div class="flex items-center gap-2">
+              <span id="heroStatMovies" class="font-display font-bold text-white text-base">0</span>
+              <span>Movies</span>
+            </div>
+            <span class="text-slate-700">•</span>
+            <div class="flex items-center gap-2">
+              <span id="heroStatGames" class="font-display font-bold text-white text-base">0</span>
+              <span>Games</span>
+            </div>
+            <span class="text-slate-700">•</span>
+            <div class="flex items-center gap-2">
+              <span id="heroStatDownloads" class="font-display font-bold text-blue-400 text-base">0</span>
+              <span>Total Downloads</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Category Navigation & Sort Controls -->
+      <div id="catalogAnchor" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-slate-800/70">
+          <!-- Dynamic Category Pills -->
+          <div id="categoryPillsContainer" class="flex items-center gap-2 overflow-x-auto no-scrollbar py-1">
+            <!-- Rendered dynamically -->
+          </div>
+
+          <!-- Sort Dropdown -->
+          <div class="flex items-center gap-2.5 shrink-0 self-end md:self-auto">
+            <label for="sortSelect" class="text-xs font-medium text-slate-400">Sort by:</label>
+            <select id="sortSelect" onchange="handleSortChange(this.value)" class="bg-navy-900 border border-slate-700/80 rounded-xl px-3.5 py-2 text-xs sm:text-sm font-medium text-white focus:outline-none focus:border-blue-500">
+              <option value="latest">Latest First</option>
+              <option value="popular">Most Downloaded</option>
+              <option value="az">Name (A – Z)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Active Filter / Search Results View (Shown when searching, filtering by category, or inside Apps/Movies/Games tabs) -->
+        <section id="filteredCatalogSection" class="hidden pt-8">
+          <div class="flex items-center justify-between mb-6">
+            <div>
+              <h2 id="filteredSectionTitle" class="font-display font-bold text-xl sm:text-2xl text-white">All Releases</h2>
+              <p id="filteredSectionSubtitle" class="text-xs sm:text-sm text-slate-400 mt-0.5">Showing matching items</p>
+            </div>
+            <button type="button" onclick="resetAllFilters()" class="text-xs font-semibold text-blue-400 hover:text-blue-300">
+              Reset Filters
+            </button>
+          </div>
+
+          <div id="filteredGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <!-- Cards injected dynamically -->
+          </div>
+        </section>
+
+        <!-- Curated Home Sections (Shown on clean Home view) -->
+        <div id="homeCuratedSections" class="space-y-12 pt-8">
+
+          <!-- 1. Featured Releases -->
+          <section id="featuredSection">
+            <div class="flex items-center justify-between mb-5">
+              <div class="flex items-center gap-2.5">
+                <span class="w-1.5 h-6 rounded-full brand-gradient"></span>
+                <h2 class="font-display font-bold text-xl sm:text-2xl text-white">Featured Releases</h2>
+              </div>
+              <span class="text-xs font-medium text-slate-400">Editor's Picks</span>
+            </div>
+            <div id="featuredGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+              <!-- Featured cards -->
+            </div>
+          </section>
+
+          <!-- 2. Trending Now -->
+          <section id="trendingSection">
+            <div class="flex items-center justify-between mb-5">
+              <div class="flex items-center gap-2.5">
+                <span class="w-1.5 h-6 rounded-full bg-purple-500"></span>
+                <h2 class="font-display font-bold text-xl sm:text-2xl text-white">Trending Now</h2>
+              </div>
+              <span class="text-xs font-medium text-purple-400">Hot This Week</span>
+            </div>
+            <div id="trendingGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              <!-- Trending cards -->
+            </div>
+          </section>
+
+          <!-- 3. Latest Apps -->
+          <section id="latestAppsSection">
+            <div class="flex items-center justify-between mb-5">
+              <div class="flex items-center gap-2.5">
+                <span class="w-1.5 h-6 rounded-full bg-blue-500"></span>
+                <h2 class="font-display font-bold text-xl sm:text-2xl text-white">Latest Apps</h2>
+              </div>
+              <button type="button" onclick="navigateTo('app')" class="text-xs sm:text-sm font-semibold text-blue-400 hover:text-blue-300 flex items-center gap-1">
+                <span>View All Apps</span>
+                <span>→</span>
+              </button>
+            </div>
+            <div id="latestAppsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              <!-- Latest Apps cards -->
+            </div>
+          </section>
+
+          <!-- 4. Latest Movies -->
+          <section id="latestMoviesSection">
+            <div class="flex items-center justify-between mb-5">
+              <div class="flex items-center gap-2.5">
+                <span class="w-1.5 h-6 rounded-full bg-indigo-500"></span>
+                <h2 class="font-display font-bold text-xl sm:text-2xl text-white">Latest Movies</h2>
+              </div>
+              <button type="button" onclick="navigateTo('movie')" class="text-xs sm:text-sm font-semibold text-blue-400 hover:text-blue-300 flex items-center gap-1">
+                <span>View All Movies</span>
+                <span>→</span>
+              </button>
+            </div>
+            <div id="latestMoviesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              <!-- Latest Movies cards -->
+            </div>
+          </section>
+
+          <!-- 5. Popular Downloads -->
+          <section id="popularSection">
+            <div class="flex items-center justify-between mb-5">
+              <div class="flex items-center gap-2.5">
+                <span class="w-1.5 h-6 rounded-full bg-emerald-500"></span>
+                <h2 class="font-display font-bold text-xl sm:text-2xl text-white">Popular Downloads</h2>
+              </div>
+              <span class="text-xs font-medium text-slate-400">Most Downloaded</span>
+            </div>
+            <div id="popularGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              <!-- Popular cards -->
+            </div>
+          </section>
+
+          <!-- 6. Recently Added -->
+          <section id="recentSection">
+            <div class="flex items-center justify-between mb-5">
+              <div class="flex items-center gap-2.5">
+                <span class="w-1.5 h-6 rounded-full bg-cyan-500"></span>
+                <h2 class="font-display font-bold text-xl sm:text-2xl text-white">Recently Added</h2>
+              </div>
+              <span class="text-xs font-medium text-slate-400">Fresh Uploads</span>
+            </div>
+            <div id="recentGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              <!-- Recently Added cards -->
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-

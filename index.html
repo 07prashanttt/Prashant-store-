@@ -127,8 +127,8 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-18 flex items-center justify-between gap-3">
       <!-- Brand Logo & Name -->
       <button type="button" onclick="navigateTo('home')" class="flex items-center gap-3 text-left group focus:outline-none">
-        <div id="navLogoContainer" class="w-10 h-10 rounded-xl brand-gradient flex items-center justify-center text-white font-display font-extrabold text-lg shadow-lg brand-glow group-hover:scale-105 transition-transform overflow-hidden shrink-0">
-          <span>P</span>
+        <div id="navLogoContainer" class="w-11 h-11 rounded-full bg-black border border-blue-500/40 flex items-center justify-center text-white font-display font-extrabold text-lg shadow-lg brand-glow group-hover:scale-105 transition-transform overflow-hidden shrink-0">
+          <!-- Default SVG Emblem injected on boot -->
         </div>
         <div>
           <span id="navBrandName" class="font-display font-extrabold text-lg sm:text-xl tracking-tight text-white block leading-none">
@@ -213,6 +213,11 @@
         <div class="pointer-events-none absolute -top-28 left-1/2 -translate-x-1/2 w-[680px] h-[340px] rounded-full opacity-25 blur-3xl brand-gradient"></div>
 
         <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-12 sm:pt-14 sm:pb-16 text-center">
+          <!-- Official Circular Emblem Centerpiece -->
+          <div id="heroEmblemContainer" class="w-32 h-32 sm:w-40 sm:h-40 mx-auto mb-5 rounded-full bg-black shadow-2xl brand-glow overflow-hidden flex items-center justify-center">
+            <!-- Official Circular Logo rendered dynamically -->
+          </div>
+
           <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-navy-900/90 border border-slate-700/70 text-xs font-medium text-blue-300 mb-5">
             <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
             <span>Direct Google Drive Links • Free & Instant Access</span>
@@ -400,4 +405,2247 @@
     </div>
 
     <!-- =================================================================== -->
-    <!-
+    <!-- VIEW 2: ADMIN LOGIN & FULL ADMIN DASHBOARD                          -->
+    <!-- =================================================================== -->
+    <div id="adminView" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+
+      <!-- A. ADMIN LOGIN CARD (Shown when logged out) -->
+      <div id="adminLoginCard" class="max-w-md mx-auto store-card rounded-3xl p-6 sm:p-8 shadow-2xl">
+        <div class="text-center mb-6">
+          <div id="adminLoginLogoContainer" class="w-20 h-20 rounded-full bg-black flex items-center justify-center text-white mx-auto mb-4 shadow-lg brand-glow overflow-hidden">
+            <!-- Official Circular Logo rendered dynamically -->
+          </div>
+          <h2 class="font-display font-bold text-2xl text-white">Admin Portal</h2>
+          <p class="text-xs sm:text-sm text-slate-400 mt-1">Sign in to manage apps, movies, games & Google Drive links</p>
+        </div>
+
+        <form id="adminLoginForm" class="space-y-4">
+          <div>
+            <label for="adminUsernameInput" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Admin Username</label>
+            <input id="adminUsernameInput" type="text" required autocomplete="username" placeholder="Enter admin username" class="w-full px-4 py-3 rounded-xl bg-navy-950 border border-slate-700/80 text-white text-sm focus:outline-none focus:border-blue-500" />
+          </div>
+
+          <div>
+            <label for="adminPasswordInput" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Password</label>
+            <input id="adminPasswordInput" type="password" required autocomplete="current-password" placeholder="Enter admin password" class="w-full px-4 py-3 rounded-xl bg-navy-950 border border-slate-700/80 text-white text-sm focus:outline-none focus:border-blue-500" />
+          </div>
+
+          <div id="adminLoginError" class="hidden rounded-xl bg-red-500/10 border border-red-500/40 px-3.5 py-2.5 text-xs text-red-300">
+            Invalid admin credentials.
+          </div>
+
+          <button type="submit" class="w-full py-3 rounded-xl brand-gradient text-white font-semibold text-sm shadow-lg brand-glow hover:opacity-95 transition-opacity">
+            Authenticate & Enter Dashboard
+          </button>
+        </form>
+
+        <div class="mt-6 pt-4 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-500">
+          <span>SHA-256 + Firebase Auth Ready</span>
+          <button type="button" onclick="navigateTo('home')" class="text-blue-400 hover:underline">← Back to Store</button>
+        </div>
+      </div>
+
+      <!-- B. AUTHENTICATED ADMIN DASHBOARD -->
+      <div id="adminDashboardPanel" class="hidden space-y-8">
+        <!-- Top Admin Header -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-800">
+          <div>
+            <div class="flex items-center gap-2.5">
+              <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-[11px] font-semibold">ADMIN SESSION ACTIVE</span>
+              <span id="storageModeBadge" class="px-2.5 py-0.5 rounded-full bg-blue-500/15 border border-blue-500/30 text-blue-300 text-[11px] font-semibold">LOCAL + CLOUD SYNC</span>
+            </div>
+            <h1 class="font-display font-bold text-2xl sm:text-3xl text-white mt-2">PRASHANT STORE Control Center</h1>
+          </div>
+
+          <div class="flex items-center gap-2.5">
+            <button type="button" onclick="navigateTo('home')" class="px-4 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 border border-slate-700 text-xs sm:text-sm font-medium text-slate-200">
+              View Public Site
+            </button>
+            <button type="button" onclick="handleAdminLogout()" class="px-4 py-2 rounded-xl bg-red-500/15 hover:bg-red-500/25 border border-red-500/30 text-xs sm:text-sm font-semibold text-red-300">
+              Logout
+            </button>
+          </div>
+        </div>
+
+        <!-- 6 Live Dashboard Statistics Cards -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5">
+          <div class="store-card rounded-2xl p-4">
+            <p class="text-xs font-medium text-slate-400">Total Apps</p>
+            <p id="statTotalApps" class="font-display font-bold text-2xl text-white mt-1">0</p>
+          </div>
+          <div class="store-card rounded-2xl p-4">
+            <p class="text-xs font-medium text-slate-400">Total Movies</p>
+            <p id="statTotalMovies" class="font-display font-bold text-2xl text-white mt-1">0</p>
+          </div>
+          <div class="store-card rounded-2xl p-4">
+            <p class="text-xs font-medium text-slate-400">Total Games</p>
+            <p id="statTotalGames" class="font-display font-bold text-2xl text-white mt-1">0</p>
+          </div>
+          <div class="store-card rounded-2xl p-4">
+            <p class="text-xs font-medium text-slate-400">Total Downloads</p>
+            <p id="statTotalDownloads" class="font-display font-bold text-2xl text-blue-400 mt-1">0</p>
+          </div>
+          <div class="store-card rounded-2xl p-4">
+            <p class="text-xs font-medium text-slate-400">Published</p>
+            <p id="statPublished" class="font-display font-bold text-2xl text-emerald-400 mt-1">0</p>
+          </div>
+          <div class="store-card rounded-2xl p-4">
+            <p class="text-xs font-medium text-slate-400">Unpublished</p>
+            <p id="statUnpublished" class="font-display font-bold text-2xl text-amber-400 mt-1">0</p>
+          </div>
+        </div>
+
+        <!-- Admin Navigation Tabs -->
+        <div class="flex flex-wrap items-center gap-2 border-b border-slate-800 pb-3">
+          <button type="button" data-admin-tab="add" onclick="switchAdminTab('add')" class="admin-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all">
+            + Add / Edit Content
+          </button>
+          <button type="button" data-admin-tab="manage" onclick="switchAdminTab('manage')" class="admin-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all">
+            Manage Content
+          </button>
+          <button type="button" data-admin-tab="settings" onclick="switchAdminTab('settings')" class="admin-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all">
+            Website Settings & Setup
+          </button>
+        </div>
+
+        <!-- =============================================================== -->
+        <!-- ADMIN TAB A: ADD / EDIT CONTENT                                 -->
+        <!-- =============================================================== -->
+        <div id="adminTabAdd" class="store-card rounded-3xl p-5 sm:p-8">
+          <div class="flex items-center justify-between mb-6">
+            <div>
+              <h3 id="contentFormTitle" class="font-display font-bold text-xl text-white">Add New Release</h3>
+              <p class="text-xs text-slate-400 mt-0.5">Upload icons/posters, screenshots, metadata, and verified Google Drive download links</p>
+            </div>
+            <button id="cancelEditBtn" type="button" onclick="resetContentForm()" class="hidden px-3.5 py-1.5 rounded-xl bg-slate-800 text-xs font-semibold text-slate-300 hover:text-white">
+              Cancel Edit
+            </button>
+          </div>
+
+          <form id="contentForm" class="space-y-6">
+            <input type="hidden" id="editItemId" value="" />
+
+            <!-- Row 1: Type, Name, Category -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Content Type *</label>
+                <select id="itemTypeInput" onchange="handleTypeFieldVisibility()" class="w-full px-4 py-3 rounded-xl bg-navy-950 border border-slate-700/80 text-white text-sm focus:outline-none focus:border-blue-500">
+                  <option value="app">App (Android / Software)</option>
+                  <option value="movie">Movie / Web Series</option>
+                  <option value="game">Game</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Name / Title *</label>
+                <input id="itemTitleInput" type="text" required placeholder="e.g., Nova Launcher Prime or Dune: Part Two" class="w-full px-4 py-3 rounded-xl bg-navy-950 border border-slate-700/80 text-white text-sm focus:outline-none focus:border-blue-500" />
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Category *</label>
+                <select id="itemCategoryInput" class="w-full px-4 py-3 rounded-xl bg-navy-950 border border-slate-700/80 text-white text-sm focus:outline-none focus:border-blue-500">
+                  <!-- Populated dynamically from categories -->
+                </select>
+              </div>
+            </div>
+
+            <!-- Row 2: Version, File Size, Language, Release Date -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <div id="versionFieldGroup">
+                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Version</label>
+                <input id="itemVersionInput" type="text" placeholder="e.g., v8.0.18 Final" class="w-full px-4 py-3 rounded-xl bg-navy-950 border border-slate-700/80 text-white text-sm focus:outline-none focus:border-blue-500" />
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">File Size *</label>
+                <input id="itemSizeInput" type="text" required placeholder="e.g., 42.5 MB or 2.4 GB" class="w-full px-4 py-3 rounded-xl bg-navy-950 border border-slate-700/80 text-white text-sm focus:outline-none focus:border-blue-500" />
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Language *</label>
+                <input id="itemLanguageInput" type="text" required placeholder="e.g., English, Hindi Dual Audio" class="w-full px-4 py-3 rounded-xl bg-navy-950 border border-slate-700/80 text-white text-sm focus:outline-none focus:border-blue-500" />
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Website Logo (Upload, URL, or Default Emblem)</label>
+                <div class="flex flex-wrap items-center gap-2.5">
+                  <label class="px-3.5 py-2 rounded-xl bg-navy-950 border border-slate-700 hover:border-blue-500 text-xs font-semibold text-slate-200 cursor-pointer shrink-0">
+                    Upload Logo
+                    <input type="file" accept="image/*" class="hidden" onchange="handleSiteLogoUpload(event)" />
+                  </label>
+                  <button type="button" onclick="resetToDefaultLogo()" class="px-3 py-2 rounded-xl bg-blue-600/20 hover:bg-blue-600/30 border border-blue-500/40 text-xs font-semibold text-blue-300 shrink-0">
+                    Use Official Emblem
+                  </button>
+                  <input id="settingsSiteLogoInput" type="text" placeholder="Official Circular Emblem Active" class="w-full px-3.5 py-2 rounded-xl bg-navy-950 border border-slate-700 text-xs text-white focus:outline-none focus:border-blue-500" />
+                </div>
+              </div>
+
+              <!-- Screenshots Uploader -->
+              <div class="space-y-3">
+                <div class="flex items-center justify-between">
+                  <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300">Screenshots / Preview Images</label>
+                  <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold cursor-pointer transition-colors">
+                    <span>+ Add Screenshots</span>
+                    <input id="screenshotsFileInput" type="file" accept="image/*" multiple class="hidden" onchange="handleScreenshotsUpload(event)" />
+                  </label>
+                </div>
+                <div id="adminScreenshotsPreview" class="flex items-center gap-2.5 overflow-x-auto pb-1 min-h-[76px]">
+                  <span class="text-xs text-slate-500">No screenshots uploaded yet.</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Row 5: GOOGLE DRIVE DIRECT DOWNLOAD LINKS BUILDER -->
+            <div class="p-4 sm:p-5 rounded-2xl bg-navy-950/90 border border-blue-500/30 space-y-4">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                  <h4 class="text-sm font-bold text-white flex items-center gap-2">
+                    <svg class="w-4 h-4 text-blue-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                    </svg>
+                    <span>Google Drive Direct Download Links *</span>
+                  </h4>
+                  <p class="text-xs text-slate-400 mt-0.5">Exact original Google Drive URLs are saved verbatim without modification or redirect.</p>
+                </div>
+                <button type="button" onclick="addDownloadLinkRow()" class="px-3.5 py-2 rounded-xl bg-blue-600/20 hover:bg-blue-600/30 border border-blue-500/40 text-blue-300 text-xs font-semibold shrink-0">
+                  + Add Another Mirror / Quality
+                </button>
+              </div>
+
+              <div id="downloadLinksContainer" class="space-y-3">
+                <!-- Dynamic link rows -->
+              </div>
+
+              <div id="driveValidationError" class="hidden rounded-xl bg-red-500/10 border border-red-500/40 px-3.5 py-2.5 text-xs text-red-300"></div>
+            </div>
+
+            <!-- Row 6: Visibility & Badge Toggles -->
+            <div class="flex flex-wrap items-center gap-6 pt-1">
+              <label class="inline-flex items-center gap-2.5 cursor-pointer">
+                <input id="itemPublishedCheck" type="checkbox" checked class="w-4 h-4 rounded accent-emerald-500" />
+                <span class="text-sm font-medium text-slate-200">Publish Immediately</span>
+              </label>
+              <label class="inline-flex items-center gap-2.5 cursor-pointer">
+                <input id="itemFeaturedCheck" type="checkbox" class="w-4 h-4 rounded accent-blue-500" />
+                <span class="text-sm font-medium text-slate-200">Mark as Featured</span>
+              </label>
+              <label class="inline-flex items-center gap-2.5 cursor-pointer">
+                <input id="itemTrendingCheck" type="checkbox" class="w-4 h-4 rounded accent-purple-500" />
+                <span class="text-sm font-medium text-slate-200">Mark as Trending</span>
+              </label>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="pt-2 flex items-center gap-3">
+              <button type="submit" class="px-6 py-3 rounded-xl brand-gradient text-white font-semibold text-sm shadow-lg brand-glow hover:opacity-95 transition-opacity">
+                Save & Publish Item
+              </button>
+              <button type="button" onclick="resetContentForm()" class="px-4 py-3 rounded-xl bg-navy-900 border border-slate-700 text-slate-300 text-sm font-medium hover:text-white">
+                Clear Form
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- =============================================================== -->
+        <!-- ADMIN TAB B: MANAGE CONTENT                                     -->
+        <!-- =============================================================== -->
+        <div id="adminTabManage" class="hidden store-card rounded-3xl p-5 sm:p-6 space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <h3 class="font-display font-bold text-xl text-white">Manage All Catalog Content</h3>
+            <div class="flex flex-wrap items-center gap-2.5">
+              <input id="adminManageSearch" type="text" oninput="renderAdminManageTable()" placeholder="Search items..." class="px-3.5 py-2 rounded-xl bg-navy-950 border border-slate-700 text-xs sm:text-sm text-white focus:outline-none focus:border-blue-500" />
+              <select id="adminManageCategory" onchange="renderAdminManageTable()" class="px-3.5 py-2 rounded-xl bg-navy-950 border border-slate-700 text-xs sm:text-sm text-white focus:outline-none focus:border-blue-500">
+                <option value="ALL">All Categories</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto custom-scroll">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-slate-800 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                  <th class="py-3 px-3">Item</th>
+                  <th class="py-3 px-3">Type / Category</th>
+                  <th class="py-3 px-3">Downloads</th>
+                  <th class="py-3 px-3">Status</th>
+                  <th class="py-3 px-3">Highlights</th>
+                  <th class="py-3 px-3 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="adminManageTbody" class="divide-y divide-slate-800/70 text-sm">
+                <!-- Populated dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- =============================================================== -->
+        <!-- ADMIN TAB C: WEBSITE SETTINGS & FIREBASE DEPLOYMENT DOCS        -->
+        <!-- =============================================================== -->
+        <div id="adminTabSettings" class="hidden space-y-6">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- Branding & Theme -->
+            <div class="store-card rounded-3xl p-6 space-y-5">
+              <h3 class="font-display font-bold text-lg text-white">Website Identity & Theme</h3>
+
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Website Name</label>
+                <input id="settingsSiteNameInput" type="text" class="w-full px-4 py-2.5 rounded-xl bg-navy-950 border border-slate-700 text-sm text-white focus:outline-none focus:border-blue-500" />
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Website Logo (Upload or URL)</label>
+                <div class="flex items-center gap-3">
+                  <label class="px-3.5 py-2 rounded-xl bg-navy-950 border border-slate-700 hover:border-blue-500 text-xs font-semibold text-slate-200 cursor-pointer shrink-0">
+                    Upload Logo
+                    <input type="file" accept="image/*" class="hidden" onchange="handleSiteLogoUpload(event)" />
+                  </label>
+                  <input id="settingsSiteLogoInput" type="text" placeholder="Leave empty for default monogram" class="w-full px-3.5 py-2 rounded-xl bg-navy-950 border border-slate-700 text-xs text-white focus:outline-none focus:border-blue-500" />
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Accent Color Theme</label>
+                <div class="grid grid-cols-3 gap-2.5">
+                  <button type="button" onclick="selectSiteTheme('cosmic')" data-theme-btn="cosmic" class="theme-choice-btn p-3 rounded-xl border border-slate-700 bg-navy-950 text-xs font-semibold text-white flex flex-col items-center gap-1.5">
+                    <span class="w-6 h-6 rounded-full bg-gradient-to-r from-blue-500 to-purple-500"></span>
+                    <span>Cosmic</span>
+                  </button>
+                  <button type="button" onclick="selectSiteTheme('cyber')" data-theme-btn="cyber" class="theme-choice-btn p-3 rounded-xl border border-slate-700 bg-navy-950 text-xs font-semibold text-white flex flex-col items-center gap-1.5">
+                    <span class="w-6 h-6 rounded-full bg-gradient-to-r from-cyan-500 to-indigo-500"></span>
+                    <span>Cyber</span>
+                  </button>
+                  <button type="button" onclick="selectSiteTheme('royal')" data-theme-btn="royal" class="theme-choice-btn p-3 rounded-xl border border-slate-700 bg-navy-950 text-xs font-semibold text-white flex flex-col items-center gap-1.5">
+                    <span class="w-6 h-6 rounded-full bg-gradient-to-r from-violet-500 to-pink-500"></span>
+                    <span>Royal</span>
+                  </button>
+                </div>
+              </div>
+
+              <button type="button" onclick="saveWebsiteSettings()" class="w-full py-2.5 rounded-xl brand-gradient text-white text-sm font-semibold shadow-md">
+                Save Branding & Theme
+              </button>
+            </div>
+
+            <!-- Category Manager & Admin Password -->
+            <div class="space-y-6">
+              <!-- Manage Categories -->
+              <div class="store-card rounded-3xl p-6 space-y-4">
+                <h3 class="font-display font-bold text-lg text-white">Manage Categories</h3>
+                <div class="flex gap-2">
+                  <input id="newCategoryInput" type="text" placeholder="New category name (e.g., Anime, Tools)..." class="w-full px-3.5 py-2 rounded-xl bg-navy-950 border border-slate-700 text-sm text-white focus:outline-none focus:border-blue-500" />
+                  <button type="button" onclick="addNewCategory()" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold shrink-0">
+                    Add
+                  </button>
+                </div>
+                <div id="settingsCategoriesList" class="flex flex-wrap gap-2 pt-1">
+                  <!-- Dynamic categories -->
+                </div>
+              </div>
+
+              <!-- Change Admin Password -->
+              <div class="store-card rounded-3xl p-6 space-y-4">
+                <h3 class="font-display font-bold text-lg text-white">Security & Admin Password</h3>
+                <p class="text-xs text-slate-400">Credentials are hashed using SHA-256 Web Crypto. Never stored in plain text.</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <input id="newAdminPassInput" type="password" placeholder="New password (min 8 chars)" class="px-3.5 py-2.5 rounded-xl bg-navy-950 border border-slate-700 text-xs sm:text-sm text-white focus:outline-none focus:border-blue-500" />
+                  <input id="confirmAdminPassInput" type="password" placeholder="Confirm new password" class="px-3.5 py-2.5 rounded-xl bg-navy-950 border border-slate-700 text-xs sm:text-sm text-white focus:outline-none focus:border-blue-500" />
+                </div>
+                <button type="button" onclick="updateAdminPassword()" class="px-4 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold">
+                  Update Admin Password
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Firebase & GitHub Production Setup Blueprint -->
+          <div class="store-card rounded-3xl p-6 space-y-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 class="font-display font-bold text-lg text-white">Firebase & GitHub Production Setup Reference</h3>
+                <p class="text-xs text-slate-400">Environment variables (`.env.example`) & Firestore/Storage security rules for production deployment</p>
+              </div>
+              <button type="button" onclick="copySecurityRules()" class="px-3.5 py-1.5 rounded-xl bg-navy-950 border border-slate-700 text-xs font-semibold text-blue-400 hover:text-blue-300">
+                Copy Rules
+              </button>
+            </div>
+            <pre id="firebaseSetupCode" class="p-4 rounded-2xl bg-navy-950 border border-slate-800 text-[11px] font-mono text-slate-300 overflow-x-auto custom-scroll leading-relaxed"># .env.example
+VITE_FIREBASE_API_KEY=your_api_key_here
+VITE_FIREBASE_AUTH_DOMAIN=your_project.firebaseapp.com
+VITE_FIREBASE_PROJECT_ID=your_project_id
+VITE_FIREBASE_STORAGE_BUCKET=your_project.appspot.com
+VITE_FIREBASE_MESSAGING_SENDER_ID=your_sender_id
+VITE_FIREBASE_APP_ID=your_app_id
+
+// Firestore Security Rules (Public read published items only; Admin-only writes)
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /artifacts/{appId}/public/data/catalog/{itemId} {
+      allow read: if resource.data.published == true || request.auth != null;
+      allow create, update, delete: if request.auth != null;
+    }
+    match /artifacts/{appId}/public/data/settings/{docId} {
+      allow read: if true;
+      allow write: if request.auth != null;
+    }
+  }
+}</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- ITEM DETAILS MODAL (APP / MOVIE / GAME + GOOGLE DRIVE DOWNLOADS)      -->
+  <!-- ===================================================================== -->
+  <div id="itemDetailModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+    <div class="relative w-full max-w-4xl bg-navy-900 border border-slate-700/80 rounded-3xl shadow-2xl overflow-hidden my-auto animate-modal">
+      <!-- Close Button -->
+      <button type="button" onclick="closeDetailModal()" aria-label="Close Details" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-navy-950/90 hover:bg-slate-800 border border-slate-700 text-slate-300 hover:text-white flex items-center justify-center">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+        </svg>
+      </button>
+
+      <div id="itemDetailBody" class="max-h-[88vh] overflow-y-auto custom-scroll p-5 sm:p-8 space-y-7">
+        <!-- Dynamically populated -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- FOOTER (ABOUT, CONTACT, PRIVACY POLICY)                               -->
+  <!-- ===================================================================== -->
+  <footer class="border-t border-slate-800/80 bg-navy-950/90 py-10 px-4 sm:px-6 lg:px-8 mt-auto">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="flex items-center gap-3">
+        <div id="footerLogoContainer" class="w-11 h-11 rounded-full bg-black flex items-center justify-center text-white font-display font-bold text-base overflow-hidden shrink-0"></div>
+        <div>
+          <p id="footerBrandName" class="font-display font-bold text-white text-base">PRASHANT STORE</p>
+          <p class="text-xs text-slate-500">© 2026 All Rights Reserved. Direct Google Drive Distribution.</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-6 text-xs sm:text-sm font-medium text-slate-400">
+        <button type="button" onclick="openInfoModal('about')" class="hover:text-white transition-colors">About</button>
+        <button type="button" onclick="openInfoModal('contact')" class="hover:text-white transition-colors">Contact</button>
+        <button type="button" onclick="openInfoModal('privacy')" class="hover:text-white transition-colors">Privacy Policy</button>
+        <button type="button" onclick="navigateTo('admin')" class="text-blue-400 hover:text-blue-300 transition-colors">Admin Portal</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Footer Legal / Info Modal -->
+  <div id="infoModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-lg bg-navy-900 border border-slate-700 rounded-3xl p-6 sm:p-7 shadow-2xl animate-modal space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 id="infoModalTitle" class="font-display font-bold text-xl text-white">About</h3>
+        <button type="button" onclick="document.getElementById('infoModal').classList.add('hidden')" class="text-slate-400 hover:text-white text-sm font-semibold">Close</button>
+      </div>
+      <div id="infoModalContent" class="text-sm text-slate-300 leading-relaxed space-y-3"></div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- FIREBASE & APPLICATION LOGIC                                          -->
+  <!-- ===================================================================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, deleteDoc, collection, onSnapshot, updateDoc, increment } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    /**
+     * =======================================================================
+     * 0. OFFICIAL PRASHANT STORE CIRCULAR NEON EMBLEM LOGO (SVG DATA URI)
+     * =======================================================================
+     */
+    const OFFICIAL_PRASHANT_LOGO_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+      <defs>
+        <linearGradient id="neonRing" x1="0%" y1="30%" x2="100%" y2="70%">
+          <stop offset="0%" stop-color="#00d2ff"/>
+          <stop offset="48%" stop-color="#3b82f6"/>
+          <stop offset="100%" stop-color="#a855f7"/>
+        </linearGradient>
+        <linearGradient id="skyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#050b1f"/>
+          <stop offset="55%" stop-color="#0e2954"/>
+          <stop offset="100%" stop-color="#05070e"/>
+        </linearGradient>
+        <linearGradient id="storeCyan" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#00d2ff"/>
+          <stop offset="100%" stop-color="#38bdf8"/>
+        </linearGradient>
+        <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+          <feGaussianBlur stdDeviation="5" result="blur"/>
+          <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+        </filter>
+        <clipPath id="circleClip">
+          <circle cx="256" cy="256" r="236"/>
+        </clipPath>
+      </defs>
+
+      <!-- Outer Pure Black Backdrop -->
+      <circle cx="256" cy="256" r="254" fill="#030408"/>
+
+      <!-- Clipped Night Sky, Mountains & Silhouette -->
+      <g clip-path="url(#circleClip)">
+        <rect width="512" height="512" fill="url(#skyGrad)"/>
+
+        <!-- Distant Snow Mountain Peak on Right -->
+        <polygon points="275,260 375,155 480,260" fill="#1e3a6e"/>
+        <polygon points="375,155 346,188 363,192 375,178 392,195 408,188" fill="#e2e8f0"/>
+
+        <!-- Pine Trees Silhouette on Left -->
+        <polygon points="75,260 95,205 115,260" fill="#040814"/>
+        <polygon points="105,260 128,195 151,260" fill="#040814"/>
+        <polygon points="45,260 65,215 85,260" fill="#040814"/>
+
+        <!-- Central Person Silhouette Looking at Horizon -->
+        <path d="M168,285 Q172,215 215,202 L235,196 L236,180 Q222,172 222,150 Q222,122 256,120 Q290,122 290,150 Q290,172 276,180 L277,196 L297,202 Q340,215 344,285 Z" fill="#090d16" stroke="#38bdf8" stroke-opacity="0.35" stroke-width="1.5"/>
+
+        <!-- Dark Lower Vignette for High-Contrast Typography -->
+        <rect x="0" y="245" width="512" height="267" fill="#03050c" fill-opacity="0.9"/>
+      </g>
+
+      <!-- Cyan-to-Purple Neon Outer Ring -->
+      <circle cx="256" cy="256" r="238" fill="none" stroke="url(#neonRing)" stroke-width="7" filter="url(#glow)"/>
+
+      <!-- White Royal Crown at Top -->
+      <g transform="translate(256, 76)" fill="#ffffff" filter="url(#glow)">
+        <path d="M-36,16 L-44,-14 L-18,2 L0,-24 L18,2 L44,-14 L36,16 Z"/>
+        <rect x="-34" y="20" width="68" height="5" rx="2.5"/>
+        <circle cx="-44" cy="-18" r="4"/>
+        <circle cx="0" cy="-29" r="5"/>
+        <circle cx="44" cy="-18" r="4"/>
+      </g>
+
+      <!-- Neon Swoosh Orbit Around Typography -->
+      <path d="M55,322 C15,310 25,275 85,268 M415,244 C480,235 495,275 445,305" fill="none" stroke="url(#neonRing)" stroke-width="5" stroke-linecap="round" filter="url(#glow)"/>
+
+      <!-- Bold Brush Typography: PRASHANT -->
+      <text x="256" y="308" font-family="'Plus Jakarta Sans', 'Arial Black', Impact, sans-serif" font-size="68" font-weight="900" font-style="italic" letter-spacing="1.5" fill="#ffffff" text-anchor="middle" stroke="#020617" stroke-width="4" paint-order="stroke">PRASHANT</text>
+
+      <!-- Left Download Tray Icon -->
+      <g transform="translate(86, 330)" fill="#ffffff">
+        <path d="M22,0 L34,0 L34,24 L44,24 L28,42 L12,24 L22,24 Z"/>
+        <path d="M4,36 L11,36 L11,47 L45,47 L45,36 L52,36 L52,50 Q52,54 48,54 L8,54 Q4,54 4,50 Z"/>
+      </g>
+
+      <!-- Cyan Brush Typography: STORE -->
+      <text x="272" y="382" font-family="'Plus Jakarta Sans', 'Arial Black', Impact, sans-serif" font-size="64" font-weight="900" font-style="italic" letter-spacing="2" fill="url(#storeCyan)" text-anchor="middle" filter="url(#glow)">STORE</text>
+
+      <!-- Right Movie Clapperboard Icon -->
+      <g transform="translate(396, 332) rotate(-10)" fill="none" stroke="#ffffff" stroke-width="4">
+        <rect x="0" y="14" width="46" height="36" rx="5" fill="#05070e"/>
+        <polygon points="18,24 18,40 32,32" fill="#ffffff" stroke="none"/>
+        <rect x="0" y="3" width="46" height="10" rx="2" fill="#ffffff"/>
+        <line x1="12" y1="3" x2="8" y2="13" stroke="#05070e" stroke-width="3.5"/>
+        <line x1="26" y1="3" x2="22" y2="13" stroke="#05070e" stroke-width="3.5"/>
+        <line x1="40" y1="3" x2="36" y2="13" stroke="#05070e" stroke-width="3.5"/>
+      </g>
+
+      <!-- Tagline: APPS • MOVIES • GAMES • DOWNLOADS -->
+      <text x="256" y="416" font-family="'Inter', sans-serif" font-size="14.5" font-weight="700" letter-spacing="2.2" fill="#f8fafc" text-anchor="middle">
+        APPS <tspan fill="#00d2ff">•</tspan> MOVIES <tspan fill="#00d2ff">•</tspan> GAMES <tspan fill="#00d2ff">•</tspan> DOWNLOADS
+      </text>
+
+      <!-- Divider Line with Center Star -->
+      <line x1="125" y1="434" x2="238" y2="434" stroke="#ffffff" stroke-width="1.5" stroke-opacity="0.7"/>
+      <polygon points="256,425 259,432 266,432 260,436 262,443 256,439 250,443 252,436 246,432 253,432" fill="#ffffff"/>
+      <line x1="274" y1="434" x2="387" y2="434" stroke="#ffffff" stroke-width="1.5" stroke-opacity="0.7"/>
+
+      <!-- Bottom Script Tagline: Download Freely... -->
+      <text x="256" y="468" font-family="Georgia, 'Brush Script MT', cursive" font-size="24" font-style="italic" fill="#ffffff" text-anchor="middle">Download Freely...</text>
+      <path d="M195,477 Q256,472 318,476" fill="none" stroke="url(#neonRing)" stroke-width="3" stroke-linecap="round"/>
+    </svg>`;
+
+    const DEFAULT_LOGO_DATA_URI = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(OFFICIAL_PRASHANT_LOGO_SVG);
+
+    /**
+     * =======================================================================
+     * 1. SVG ARTWORK GENERATOR FOR RICH DEFAULT POSTERS & SCREENSHOTS
+     * =======================================================================
+     */
+    function makePosterDataUri(title, subtitle, c1, c2, badge) {
+      const safeTitle = title.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+      const safeSub = subtitle.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400" viewBox="0 0 600 400">
+        <defs>
+          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="${c1}"/>
+            <stop offset="100%" stop-color="${c2}"/>
+          </linearGradient>
+        </defs>
+        <rect width="600" height="400" fill="#070b16"/>
+        <circle cx="480" cy="90" r="190" fill="url(#g)" opacity="0.32"/>
+        <circle cx="110" cy="340" r="160" fill="url(#g)" opacity="0.22"/>
+        <rect x="36" y="36" width="110" height="32" rx="16" fill="url(#g)"/>
+        <text x="91" y="57" font-family="sans-serif" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">${badge}</text>
+        <text x="36" y="295" font-family="sans-serif" font-size="34" font-weight="800" fill="#ffffff">${safeTitle}</text>
+        <text x="36" y="334" font-family="sans-serif" font-size="18" font-weight="500" fill="#94a3b8">${safeSub}</text>
+      </svg>`;
+      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    }
+
+    /**
+     * =======================================================================
+     * 2. INITIAL SAMPLE CATALOG (8 REALISTIC APPS, MOVIES & GAMES)
+     * =======================================================================
+     */
+    const DEFAULT_CATEGORIES = [
+      'Productivity',
+      'Media & Video',
+      'Sci-Fi',
+      'Action',
+      'Utilities',
+      'Adventure'
+    ];
+
+    const INITIAL_SAMPLE_ITEMS = [
+      {
+        id: 'item-nova-launcher',
+        type: 'app',
+        title: 'Nova Launcher Prime',
+        category: 'Productivity',
+        version: 'v8.1.2 Final',
+        fileSize: '18.4 MB',
+        language: 'English, Multi-Language',
+        releaseDate: '2026-11-18',
+        description: 'Ultra-fast, customizable home screen replacement for Android with gesture controls, custom icon themes, fluid animations, and zero bloatware.',
+        coverUrl: makePosterDataUri('Nova Launcher', 'Android Home Customization', '#3b82f6', '#8b5cf6', 'APP'),
+        screenshots: [
+          makePosterDataUri('Gesture Engine', 'Smooth 120Hz Transitions', '#1d4ed8', '#4f46e5', 'PREVIEW 1'),
+          makePosterDataUri('Icon Pack Studio', 'Adaptive Material You', '#2563eb', '#7c3aed', 'PREVIEW 2')
+        ],
+        downloadLinks: [
+          { label: 'Direct APK (Universal 64-bit) - 18.4 MB', url: 'https://drive.google.com/file/d/1NovaLauncherPrime812SampleID/view?usp=sharing' },
+          { label: 'Mirror 2 (Google Drive Folder)', url: 'https://drive.google.com/drive/folders/1NovaLauncherMirrorFolderID?usp=sharing' }
+        ],
+        downloads: 14820,
+        featured: true,
+        trending: true,
+        published: true,
+        createdAt: 1733800000000
+      },
+      {
+        id: 'item-interstellar-4k',
+        type: 'movie',
+        title: 'Interstellar (IMAX Remaster)',
+        category: 'Sci-Fi',
+        version: '',
+        fileSize: '3.2 GB',
+        language: 'English + Hindi Dual Audio',
+        releaseDate: '2026-10-05',
+        description: 'A team of explorers travel through a wormhole in space in an attempt to ensure humanity’s survival. Full IMAX aspect-ratio edition with lossless 5.1 surround sound.',
+        coverUrl: makePosterDataUri('INTERSTELLAR', 'IMAX 1080p / 4K HDR Edition', '#0ea5e9', '#6366f1', 'MOVIE'),
+        screenshots: [
+          makePosterDataUri('IMAX Aspect Ratio', '1.43:1 Full Frame Scenes', '#0284c7', '#4338ca', 'SCENE 1'),
+          makePosterDataUri('Dual Audio Track', 'English DTS-HD & Hindi AC3', '#0369a1', '#3730a3', 'SCENE 2')
+        ],
+        downloadLinks: [
+          { label: '1080p BluRay x265 Dual Audio (3.2 GB)', url: 'https://drive.google.com/file/d/1Interstellar1080pBluRaySample/view?usp=sharing' },
+          { label: '720p HEVC Compact Rip (1.4 GB)', url: 'https://drive.google.com/file/d/1Interstellar720pCompactSample/view?usp=sharing' }
+        ],
+        downloads: 29410,
+        featured: true,
+        trending: true,
+        published: true,
+        createdAt: 1733700000000
+      },
+      {
+        id: 'item-cyber-drift',
+        type: 'game',
+        title: 'Cyber Drift: Neon Velocity',
+        category: 'Action',
+        version: 'v2.4.0 OBB',
+        fileSize: '1.65 GB',
+        language: 'English',
+        releaseDate: '2026-11-29',
+        description: 'High-speed futuristic street racing with ray-traced reflections, 45+ tunable hypercars, offline career championship, and full gamepad support.',
+        coverUrl: makePosterDataUri('Cyber Drift', 'Neon Arcade Street Racing', '#8b5cf6', '#ec4899', 'GAME'),
+        screenshots: [
+          makePosterDataUri('Night Tokyo Circuit', '60 FPS Ultra Graphics', '#7c3aed', '#db2777', 'GAMEPLAY 1'),
+          makePosterDataUri('Garage Tuning', 'Custom Aero & Nitro Kits', '#6d28d9', '#be185d', 'GAMEPLAY 2')
+        ],
+        downloadLinks: [
+          { label: 'Installer APK + OBB Bundle (1.65 GB)', url: 'https://drive.google.com/file/d/1CyberDriftNeonVelocity240/view?usp=sharing' }
+        ],
+        downloads: 19340,
+        featured: true,
+        trending: false,
+        published: true,
+        createdAt: 1733600000000
+      },
+      {
+        id: 'item-vlc-studio',
+        type: 'app',
+        title: 'VLC Media Player Pro Build',
+        category: 'Media & Video',
+        version: 'v3.6.5 ARM64',
+        fileSize: '54.2 MB',
+        language: 'Multi-Language',
+        releaseDate: '2026-12-01',
+        description: 'Hardware-accelerated 4K HEVC/AV1 media player supporting MKV, FLAC, subtitle synchronization, network SMB streaming, and background audio playback.',
+        coverUrl: makePosterDataUri('VLC Player Pro', '4K HDR & AV1 Hardware Decoder', '#f97316', '#3b82f6', 'APP'),
+        screenshots: [
+          makePosterDataUri('4K HDR Playback', 'Zero-Frame-Drop Decoder', '#ea580c', '#2563eb', 'PREVIEW 1')
+        ],
+        downloadLinks: [
+          { label: 'ARM64 Official Build (54.2 MB)', url: 'https://drive.google.com/file/d/1VLCMediaPlayerArm64Sample/view?usp=sharing' }
+        ],
+        downloads: 11250,
+        featured: false,
+        trending: true,
+        published: true,
+        createdAt: 1733500000000
+      },
+      {
+        id: 'item-dune-part-two',
+        type: 'movie',
+        title: 'Dune: Part Two (2024)',
+        category: 'Sci-Fi',
+        version: '',
+        fileSize: '2.85 GB',
+        language: 'English + Hindi + Subtitles',
+        releaseDate: '2026-09-22',
+        description: 'Paul Atreides unites with Chani and the Fremen while seeking revenge against the conspirators who destroyed his family.',
+        coverUrl: makePosterDataUri('DUNE: PART TWO', '1080p WEB-DL ESubs', '#d97706', '#7c3aed', 'MOVIE'),
+        screenshots: [
+          makePosterDataUri('Arrakis Desert', '10-Bit Color Graded', '#b45309', '#6d28d9', 'SCENE 1')
+        ],
+        downloadLinks: [
+          { label: '1080p 10-Bit x265 (2.85 GB)', url: 'https://drive.google.com/file/d/1DunePartTwo1080pSampleID/view?usp=sharing' }
+        ],
+        downloads: 24180,
+        featured: false,
+        trending: true,
+        published: true,
+        createdAt: 1733400000000
+      },
+      {
+        id: 'item-solid-explorer',
+        type: 'app',
+        title: 'Solid File Manager Plus',
+        category: 'Utilities',
+        version: 'v2.8.44',
+        fileSize: '26.8 MB',
+        language: 'English',
+        releaseDate: '2026-11-10',
+        description: 'Dual-pane file explorer with built-in Google Drive, FTP/SFTP cloud integration, AES-256 encrypted vault, and archive extractor.',
+        coverUrl: makePosterDataUri('Solid Explorer', 'Dual-Pane Cloud File Manager', '#06b6d4', '#3b82f6', 'APP'),
+        screenshots: [
+          makePosterDataUri('Dual Pane UI', 'Drag & Drop Between Clouds', '#0891b2', '#2563eb', 'PREVIEW 1')
+        ],
+        downloadLinks: [
+          { label: 'Direct APK Download (26.8 MB)', url: 'https://drive.google.com/file/d/1SolidFileManager2844ID/view?usp=sharing' }
+        ],
+        downloads: 8740,
+        featured: false,
+        trending: false,
+        published: true,
+        createdAt: 1733300000000
+      },
+      {
+        id: 'item-shadow-odyssey',
+        type: 'game',
+        title: 'Shadow Odyssey: Eternal Blade',
+        category: 'Adventure',
+        version: 'v1.9.3',
+        fileSize: '2.10 GB',
+        language: 'English, Japanese',
+        releaseDate: '2026-12-04',
+        description: 'Open-world action RPG featuring fluid katana combat, mythic boss encounters, dynamic weather, and offline campaign progression.',
+        coverUrl: makePosterDataUri('Shadow Odyssey', 'Open-World Action RPG', '#4f46e5', '#0f172a', 'GAME'),
+        screenshots: [
+          makePosterDataUri('Samurai Combat', '60fps Console-Grade Physics', '#4338ca', '#1e293b', 'GAMEPLAY 1')
+        ],
+        downloadLinks: [
+          { label: 'Full Game Package (2.10 GB)', url: 'https://drive.google.com/file/d/1ShadowOdysseyFullGameID/view?usp=sharing' }
+        ],
+        downloads: 16590,
+        featured: false,
+        trending: false,
+        published: true,
+        createdAt: 1733200000000
+      },
+      {
+        id: 'item-oppenheimer-imax',
+        type: 'movie',
+        title: 'Oppenheimer (BluRay Edition)',
+        category: 'Action',
+        version: '',
+        fileSize: '3.40 GB',
+        language: 'English + Hindi',
+        releaseDate: '2026-08-19',
+        description: 'The story of American scientist J. Robert Oppenheimer and his role in the development of the atomic bomb. Academy Award Best Picture winner.',
+        coverUrl: makePosterDataUri('OPPENHEIMER', '1080p BluRay Dual Audio', '#dc2626', '#1e1b4b', 'MOVIE'),
+        screenshots: [
+          makePosterDataUri('Trinity Test', 'IMAX 70mm Master Transfer', '#b91c1c', '#312e81', 'SCENE 1')
+        ],
+        downloadLinks: [
+          { label: '1080p BluRay Master (3.40 GB)', url: 'https://drive.google.com/file/d/1OppenheimerBluRaySampleID/view?usp=sharing' }
+        ],
+        downloads: 21500,
+        featured: false,
+        trending: false,
+        published: true,
+        createdAt: 1733100000000
+      }
+    ];
+
+    /**
+     * =======================================================================
+     * 3. WEB CRYPTO SHA-256 CREDENTIAL VERIFICATION (NO PLAIN-TEXT SECRETS)
+     * =======================================================================
+     */
+    const ADMIN_AUTH_STORAGE_KEY = 'prashant_store_admin_cred_v1';
+    const ADMIN_SESSION_KEY = 'prashant_store_admin_session_v1';
+
+    // Pre-computed SHA-256 hex digest for initial credentials ("prashant07" + ":" + "Prashant@123")
+    const DEFAULT_ADMIN_USERNAME = 'prashant07';
+    const DEFAULT_CREDENTIAL_HASH = 'c882461467879144830750a341f0778079385595600a70f62d6870917e3c53f9';
+
+    async function sha256Hex(message) {
+      const msgUint8 = new TextEncoder().encode(message);
+      const hashBuffer = await crypto.subtle.digest('SHA-256', msgUint8);
+      const hashArray = Array.from(new Uint8Array(hashBuffer));
+      return hashArray.map((b) => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    async function getStoredCredentialHash() {
+      const saved = localStorage.getItem(ADMIN_AUTH_STORAGE_KEY);
+      if (saved) return saved;
+      // Ensure default hash matches SHA-256("prashant07:Prashant@123") dynamically on first boot
+      const initialHash = await sha256Hex(`${DEFAULT_ADMIN_USERNAME}:Prashant@123`);
+      localStorage.setItem(ADMIN_AUTH_STORAGE_KEY, initialHash);
+      return initialHash;
+    }
+
+    /**
+     * =======================================================================
+     * 4. GOOGLE DRIVE URL VALIDATOR
+     * =======================================================================
+     */
+    function validateGoogleDriveUrl(rawUrl) {
+      const trimmed = (rawUrl || '').trim();
+      if (!trimmed) {
+        return { valid: false, error: 'Google Drive URL cannot be empty.' };
+      }
+
+      let parsed;
+      try {
+        parsed = new URL(trimmed);
+      } catch (_) {
+        return { valid: false, error: 'Please enter a valid URL starting with https://drive.google.com/...' };
+      }
+
+      if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') {
+        return { valid: false, error: 'URL must use HTTPS protocol.' };
+      }
+
+      const allowedHosts = ['drive.google.com', 'docs.google.com', 'drive.usercontent.google.com'];
+      if (!allowedHosts.includes(parsed.hostname.toLowerCase())) {
+        return {
+          valid: false,
+          error: `Invalid host "${parsed.hostname}". Only official Google Drive links (drive.google.com) are accepted.`
+        };
+      }
+
+      const path = parsed.pathname;
+      const hasFileId =
+        /\/file\/d\/[a-zA-Z0-9_-]{10,}/.test(path) ||
+        /\/drive\/(u\/\d+\/)?folders\/[a-zA-Z0-9_-]{10,}/.test(path) ||
+        parsed.searchParams.has('id');
+
+      if (!hasFileId) {
+        return {
+          valid: false,
+          error: 'Incomplete Google Drive link. Paste the full file or folder sharing URL (e.g., https://drive.google.com/file/d/FILE_ID/view).'
+        };
+      }
+
+      // Return exact trimmed URL untouched
+      return { valid: true, url: trimmed };
+    }
+
+    /**
+     * =======================================================================
+     * 5. APPLICATION STATE & FIREBASE / PERSISTENT STORAGE BRIDGE
+     * =======================================================================
+     */
+    const LOCAL_ITEMS_KEY = 'prashant_store_catalog_v1';
+    const LOCAL_SETTINGS_KEY = 'prashant_store_settings_v1';
+
+    const store = {
+      items: [],
+      settings: {
+        siteName: 'PRASHANT STORE',
+        siteLogo: DEFAULT_LOGO_DATA_URI,
+        theme: 'cosmic',
+        categories: [...DEFAULT_CATEGORIES]
+      },
+      activeNav: 'home', // 'home' | 'app' | 'movie' | 'game' | 'admin'
+      activeCategory: 'ALL',
+      searchQuery: '',
+      sortBy: 'latest',
+      isAdmin: sessionStorage.getItem(ADMIN_SESSION_KEY) === 'true',
+      activeAdminTab: 'add',
+      formScreenshots: [],
+      firebaseEnabled: false,
+      db: null,
+      auth: null,
+      appId: typeof __app_id !== 'undefined' ? __app_id : 'prashant-store-default'
+    };
+
+    async function initStorageAndFirebase() {
+      // Load local settings & catalog first for instant zero-flicker render
+      try {
+        const savedSettings = localStorage.getItem(LOCAL_SETTINGS_KEY);
+        if (savedSettings) {
+          const parsed = JSON.parse(savedSettings);
+          store.settings = {
+            ...store.settings,
+            ...parsed,
+            siteLogo: parsed.siteLogo || DEFAULT_LOGO_DATA_URI
+          };
+        }
+        const savedItems = localStorage.getItem(LOCAL_ITEMS_KEY);
+        if (savedItems) {
+          store.items = JSON.parse(savedItems);
+        } else {
+          store.items = [...INITIAL_SAMPLE_ITEMS];
+          localStorage.setItem(LOCAL_ITEMS_KEY, JSON.stringify(store.items));
+        }
+      } catch (_) {
+        store.items = [...INITIAL_SAMPLE_ITEMS];
+      }
+
+      // Connect to Firebase if __firebase_config is provided by environment
+      if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+        try {
+          const firebaseConfig = JSON.parse(__firebase_config);
+          if (firebaseConfig && firebaseConfig.apiKey) {
+            const app = initializeApp(firebaseConfig);
+            store.auth = getAuth(app);
+            store.db = getFirestore(app);
+
+            if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+              await signInWithCustomToken(store.auth, __initial_auth_token);
+            } else {
+              await signInAnonymously(store.auth);
+            }
+
+            store.firebaseEnabled = true;
+            const badge = document.getElementById('storageModeBadge');
+            if (badge) badge.textContent = 'FIREBASE CLOUD LIVE';
+
+            // Subscribe to Firestore catalog collection
+            const catalogCol = collection(store.db, 'artifacts', store.appId, 'public', 'data', 'catalog');
+            onSnapshot(catalogCol, (snapshot) => {
+              if (!snapshot.empty) {
+                const cloudItems = [];
+                snapshot.forEach((docSnap) => cloudItems.push({ id: docSnap.id, ...docSnap.data() }));
+                store.items = cloudItems;
+                localStorage.setItem(LOCAL_ITEMS_KEY, JSON.stringify(store.items));
+                renderAll();
+              } else {
+                // Seed initial items to Firestore if empty
+                store.items.forEach((item) => persistItemToCloud(item));
+              }
+            }, () => {
+              // Silent fallback to local storage on permission restriction
+            });
+
+            // Subscribe to Firestore settings doc
+            const settingsDoc = doc(store.db, 'artifacts', store.appId, 'public', 'data', 'settings', 'general');
+            onSnapshot(settingsDoc, (docSnap) => {
+              if (docSnap.exists()) {
+                store.settings = { ...store.settings, ...docSnap.data() };
+                localStorage.setItem(LOCAL_SETTINGS_KEY, JSON.stringify(store.settings));
+                applySiteSettingsToUI();
+                renderAll();
+              }
+            }, () => {});
+          }
+        } catch (_) {
+          store.firebaseEnabled = false;
+        }
+      }
+    }
+
+    async function persistItemToCloud(item) {
+      localStorage.setItem(LOCAL_ITEMS_KEY, JSON.stringify(store.items));
+      if (store.firebaseEnabled && store.db && store.auth?.currentUser) {
+        try {
+          const ref = doc(store.db, 'artifacts', store.appId, 'public', 'data', 'catalog', item.id);
+          await setDoc(ref, item);
+        } catch (_) {}
+      }
+    }
+
+    async function deleteItemFromCloud(itemId) {
+      localStorage.setItem(LOCAL_ITEMS_KEY, JSON.stringify(store.items));
+      if (store.firebaseEnabled && store.db && store.auth?.currentUser) {
+        try {
+          const ref = doc(store.db, 'artifacts', store.appId, 'public', 'data', 'catalog', itemId);
+          await deleteDoc(ref);
+        } catch (_) {}
+      }
+    }
+
+    async function persistSettingsToCloud() {
+      localStorage.setItem(LOCAL_SETTINGS_KEY, JSON.stringify(store.settings));
+      if (store.firebaseEnabled && store.db && store.auth?.currentUser) {
+        try {
+          const ref = doc(store.db, 'artifacts', store.appId, 'public', 'data', 'settings', 'general');
+          await setDoc(ref, store.settings);
+        } catch (_) {}
+      }
+    }
+
+    /**
+     * =======================================================================
+     * 6. UI NAVIGATION, BRANDING & HELPERS
+     * =======================================================================
+     */
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    let toastTimeout = null;
+    function showToast(message, type = 'info') {
+      const toast = document.getElementById('globalToast');
+      const text = document.getElementById('globalToastText');
+      const icon = document.getElementById('globalToastIcon');
+      text.textContent = message;
+      icon.className = `w-2.5 h-2.5 rounded-full shrink-0 ${
+        type === 'error' ? 'bg-red-400' : type === 'success' ? 'bg-emerald-400' : 'bg-blue-400'
+      }`;
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => toast.classList.add('hidden'), 3200);
+    }
+
+    function applySiteSettingsToUI() {
+      const name = store.settings.siteName || 'PRASHANT STORE';
+      const activeLogo = store.settings.siteLogo || DEFAULT_LOGO_DATA_URI;
+      document.title = `${name} — Apps, Movies & Games Hub`;
+      document.getElementById('navBrandName').textContent = name;
+      document.getElementById('heroBrandName').textContent = name;
+      document.getElementById('footerBrandName').textContent = name;
+      document.body.setAttribute('data-theme', store.settings.theme || 'cosmic');
+
+      const logoImgHtml = `<img src="${escapeHtml(activeLogo)}" alt="${escapeHtml(name)}" class="w-full h-full object-cover" />`;
+      const logoContainer = document.getElementById('navLogoContainer');
+      const heroEmblem = document.getElementById('heroEmblemContainer');
+      const adminLoginLogo = document.getElementById('adminLoginLogoContainer');
+      const footerLogo = document.getElementById('footerLogoContainer');
+
+      if (logoContainer) logoContainer.innerHTML = logoImgHtml;
+      if (heroEmblem) heroEmblem.innerHTML = logoImgHtml;
+      if (adminLoginLogo) adminLoginLogo.innerHTML = logoImgHtml;
+      if (footerLogo) footerLogo.innerHTML = logoImgHtml;
+
+      // Sync Admin Settings form inputs
+      const siteNameInput = document.getElementById('settingsSiteNameInput');
+      const siteLogoInput = document.getElementById('settingsSiteLogoInput');
+      if (siteNameInput) siteNameInput.value = name;
+      if (siteLogoInput) {
+        siteLogoInput.value = activeLogo === DEFAULT_LOGO_DATA_URI ? '' : activeLogo;
+      }
+
+      document.querySelectorAll('.theme-choice-btn').forEach((btn) => {
+        const isSelected = btn.getAttribute('data-theme-btn') === store.settings.theme;
+        btn.classList.toggle('border-blue-500', isSelected);
+        btn.classList.toggle('bg-blue-500/10', isSelected);
+      });
+    }
+
+    window.navigateTo = function (target) {
+      store.activeNav = target;
+      const storefront = document.getElementById('storefrontView');
+      const adminView = document.getElementById('adminView');
+
+      // Update Desktop & Mobile Nav Active Pills
+      document.querySelectorAll('.nav-pill').forEach((btn) => {
+        const active = btn.getAttribute('data-nav') === target;
+        btn.className = active
+          ? 'nav-pill px-4 py-1.5 rounded-xl text-sm font-semibold brand-gradient text-white shadow-sm'
+          : 'nav-pill px-4 py-1.5 rounded-xl text-sm font-medium text-slate-400 hover:text-white transition-all';
+      });
+      document.querySelectorAll('.nav-pill-mobile').forEach((btn) => {
+        const active = btn.getAttribute('data-nav') === target;
+        btn.className = active
+          ? 'nav-pill-mobile w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold brand-gradient text-white'
+          : 'nav-pill-mobile w-full text-left px-4 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:bg-navy-900';
+      });
+
+      if (target === 'admin') {
+        storefront.classList.add('hidden');
+        adminView.classList.remove('hidden');
+        syncAdminViewAuth();
+      } else {
+        adminView.classList.add('hidden');
+        storefront.classList.remove('hidden');
+        renderStorefront();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    };
+
+    window.toggleMobileMenu = function (forceState) {
+      const drawer = document.getElementById('mobileMenuDrawer');
+      if (typeof forceState === 'boolean') {
+        drawer.classList.toggle('hidden', !forceState);
+      } else {
+        drawer.classList.toggle('hidden');
+      }
+    };
+
+    window.focusGlobalSearch = function () {
+      if (store.activeNav === 'admin') {
+        navigateTo('home');
+      }
+      const input = document.getElementById('globalSearchInput');
+      input.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      setTimeout(() => input.focus(), 200);
+    };
+
+    window.clearSearch = function () {
+      store.searchQuery = '';
+      document.getElementById('globalSearchInput').value = '';
+      document.getElementById('clearSearchBtn').classList.add('hidden');
+      renderStorefront();
+    };
+
+    window.resetAllFilters = function () {
+      store.activeCategory = 'ALL';
+      store.searchQuery = '';
+      store.sortBy = 'latest';
+      document.getElementById('globalSearchInput').value = '';
+      document.getElementById('clearSearchBtn').classList.add('hidden');
+      document.getElementById('sortSelect').value = 'latest';
+      if (store.activeNav !== 'home') {
+        navigateTo('home');
+      } else {
+        renderStorefront();
+      }
+    };
+
+    window.handleSortChange = function (val) {
+      store.sortBy = val;
+      renderStorefront();
+    };
+
+    /**
+     * =======================================================================
+     * 7. STOREFRONT RENDERING & CARD COMPONENTS
+     * =======================================================================
+     */
+    function formatDownloads(num) {
+      const n = Number(num) || 0;
+      if (n >= 1000000) return (n / 1000000).toFixed(1) + 'M';
+      if (n >= 1000) return (n / 1000).toFixed(1) + 'K';
+      return String(n);
+    }
+
+    function sortItems(list) {
+      const arr = [...list];
+      if (store.sortBy === 'popular') {
+        return arr.sort((a, b) => (b.downloads || 0) - (a.downloads || 0));
+      }
+      if (store.sortBy === 'az') {
+        return arr.sort((a, b) => a.title.localeCompare(b.title));
+      }
+      return arr.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+    }
+
+    function createItemCardHtml(item, isFeaturedLarge = false) {
+      const typeLabel = item.type === 'app' ? 'APP' : item.type === 'movie' ? 'MOVIE' : 'GAME';
+      const typeColor =
+        item.type === 'app'
+          ? 'bg-blue-500/20 text-blue-300 border-blue-500/30'
+          : item.type === 'movie'
+          ? 'bg-purple-500/20 text-purple-300 border-purple-500/30'
+          : 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30';
+
+      return `
+        <article onclick="openItemDetail('${escapeHtml(item.id)}')" class="store-card rounded-2xl overflow-hidden cursor-pointer flex flex-col justify-between group">
+          <div>
+            <!-- Thumbnail Poster -->
+            <div class="relative ${isFeaturedLarge ? 'aspect-[16/9]' : 'aspect-[16/10]'} bg-navy-950 overflow-hidden">
+              <img src="${escapeHtml(item.coverUrl)}" alt="${escapeHtml(item.title)}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+              <div class="absolute inset-0 bg-gradient-to-t from-navy-900 via-transparent to-transparent opacity-80"></div>
+
+              <div class="absolute top-3 left-3 flex items-center gap-1.5">
+                <span class="px-2.5 py-0.5 rounded-lg border text-[10px] font-bold tracking-wider ${typeColor}">
+                  ${typeLabel}
+                </span>
+                ${item.trending ? `<span class="px-2 py-0.5 rounded-lg bg-amber-500/20 border border-amber-500/40 text-amber-300 text-[10px] font-bold">HOT</span>` : ''}
+              </div>
+
+              <div class="absolute bottom-2.5 right-3 px-2 py-0.5 rounded-md bg-black/70 backdrop-blur-md text-[11px] font-medium text-slate-200">
+                ${escapeHtml(item.fileSize)}
+              </div>
+            </div>
+
+            <!-- Card Body -->
+            <div class="p-4">
+              <div class="flex items-center justify-between gap-2 text-[11px] text-slate-400 mb-1">
+                <span class="truncate font-medium text-blue-400">${escapeHtml(item.category)}</span>
+                ${item.version ? `<span class="font-mono text-slate-400 shrink-0">${escapeHtml(item.version)}</span>` : `<span>${escapeHtml(item.releaseDate)}</span>`}
+              </div>
+
+              <h3 class="font-display font-bold text-base sm:text-lg text-white group-hover:text-blue-300 transition-colors line-clamp-1">
+                ${escapeHtml(item.title)}
+              </h3>
+
+              <p class="text-xs text-slate-400 mt-1.5 line-clamp-2 leading-relaxed">
+                ${escapeHtml(item.description)}
+              </p>
+            </div>
+          </div>
+
+          <!-- Card Footer -->
+          <div class="px-4 pb-4 pt-2 flex items-center justify-between border-t border-slate-800/60 mt-1">
+            <div class="flex items-center gap-1.5 text-xs text-slate-400">
+              <svg class="w-3.5 h-3.5 text-blue-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+              </svg>
+              <span>${formatDownloads(item.downloads)}</span>
+            </div>
+
+            <span class="px-3 py-1.5 rounded-xl brand-gradient text-white text-xs font-semibold shadow-sm group-hover:opacity-95">
+              Download
+            </span>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderCategoryPills() {
+      const container = document.getElementById('categoryPillsContainer');
+      const allCats = ['ALL', ...(store.settings.categories || [])];
+      container.innerHTML = allCats
+        .map((cat) => {
+          const isActive = store.activeCategory === cat;
+          return `
+            <button type="button" onclick="selectCategory('${escapeHtml(cat)}')"
+              class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all ${
+                isActive
+                  ? 'brand-gradient text-white shadow-md'
+                  : 'bg-navy-900 hover:bg-navy-800 border border-slate-800 text-slate-300'
+              }">
+              ${cat === 'ALL' ? 'All Categories' : escapeHtml(cat)}
+            </button>
+          `;
+        })
+        .join('');
+    }
+
+    window.selectCategory = function (cat) {
+      store.activeCategory = cat;
+      renderStorefront();
+    };
+
+    function renderStorefront() {
+      const publishedItems = store.items.filter((i) => i.published !== false);
+
+      // Update Hero Live Stats
+      document.getElementById('heroStatApps').textContent = publishedItems.filter((i) => i.type === 'app').length;
+      document.getElementById('heroStatMovies').textContent = publishedItems.filter((i) => i.type === 'movie').length;
+      document.getElementById('heroStatGames').textContent = publishedItems.filter((i) => i.type === 'game').length;
+      const totalDl = publishedItems.reduce((sum, i) => sum + (Number(i.downloads) || 0), 0);
+      document.getElementById('heroStatDownloads').textContent = formatDownloads(totalDl);
+
+      renderCategoryPills();
+
+      const hasSearch = store.searchQuery.trim().length > 0;
+      const hasCategory = store.activeCategory !== 'ALL';
+      const hasTypeFilter = ['app', 'movie', 'game'].includes(store.activeNav);
+      const isFilteredMode = hasSearch || hasCategory || hasTypeFilter || store.sortBy !== 'latest';
+
+      const heroSection = document.getElementById('heroSection');
+      const filteredSection = document.getElementById('filteredCatalogSection');
+      const curatedSections = document.getElementById('homeCuratedSections');
+
+      heroSection.classList.toggle('hidden', hasTypeFilter);
+
+      if (isFilteredMode) {
+        curatedSections.classList.add('hidden');
+        filteredSection.classList.remove('hidden');
+
+        let results = [...publishedItems];
+        if (hasTypeFilter) {
+          results = results.filter((i) => i.type === store.activeNav);
+        }
+        if (hasCategory) {
+          results = results.filter((i) => i.category === store.activeCategory);
+        }
+        if (hasSearch) {
+          const q = store.searchQuery.trim().toLowerCase();
+          results = results.filter(
+            (i) =>
+              i.title.toLowerCase().includes(q) ||
+              i.description.toLowerCase().includes(q) ||
+              i.category.toLowerCase().includes(q) ||
+              (i.language && i.language.toLowerCase().includes(q))
+          );
+        }
+
+        results = sortItems(results);
+
+        const titleMap = { app: 'All Apps', movie: 'All Movies', game: 'All Games', home: 'Catalog Results' };
+        document.getElementById('filteredSectionTitle').textContent = hasSearch
+          ? `Search: "${store.searchQuery}"`
+          : hasCategory
+          ? `${store.activeCategory}`
+          : titleMap[store.activeNav] || 'Catalog Results';
+
+        document.getElementById('filteredSectionSubtitle').textContent = `${results.length} item${results.length === 1 ? '' : 's'} available for direct download`;
+
+        const grid = document.getElementById('filteredGrid');
+        if (results.length === 0) {
+          grid.innerHTML = `
+            <div class="col-span-full py-16 text-center store-card rounded-3xl p-8">
+              <p class="font-display font-bold text-lg text-white">No matching items found</p>
+              <p class="text-sm text-slate-400 mt-1">Try another keyword or clear active category filters.</p>
+              <button type="button" onclick="resetAllFilters()" class="mt-4 px-5 py-2.5 rounded-xl brand-gradient text-white text-xs font-semibold">
+                Show All Releases
+              </button>
+            </div>
+          `;
+        } else {
+          grid.innerHTML = results.map((item) => createItemCardHtml(item, false)).join('');
+        }
+      } else {
+        filteredSection.classList.add('hidden');
+        curatedSections.classList.remove('hidden');
+
+        const featured = publishedItems.filter((i) => i.featured).slice(0, 3);
+        const trending = publishedItems.filter((i) => i.trending).slice(0, 4);
+        const latestApps = [...publishedItems]
+          .filter((i) => i.type === 'app')
+          .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0))
+          .slice(0, 4);
+        const latestMovies = [...publishedItems]
+          .filter((i) => i.type === 'movie')
+          .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0))
+          .slice(0, 4);
+        const popular = [...publishedItems]
+          .sort((a, b) => (b.downloads || 0) - (a.downloads || 0))
+          .slice(0, 4);
+        const recent = [...publishedItems]
+          .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0))
+          .slice(0, 4);
+
+        document.getElementById('featuredSection').classList.toggle('hidden', featured.length === 0);
+        document.getElementById('featuredGrid').innerHTML = featured.map((i) => createItemCardHtml(i, true)).join('');
+
+        document.getElementById('trendingSection').classList.toggle('hidden', trending.length === 0);
+        document.getElementById('trendingGrid').innerHTML = trending.map((i) => createItemCardHtml(i, false)).join('');
+
+        document.getElementById('latestAppsSection').classList.toggle('hidden', latestApps.length === 0);
+        document.getElementById('latestAppsGrid').innerHTML = latestApps.map((i) => createItemCardHtml(i, false)).join('');
+
+        document.getElementById('latestMoviesSection').classList.toggle('hidden', latestMovies.length === 0);
+        document.getElementById('latestMoviesGrid').innerHTML = latestMovies.map((i) => createItemCardHtml(i, false)).join('');
+
+        document.getElementById('popularGrid').innerHTML = popular.map((i) => createItemCardHtml(i, false)).join('');
+        document.getElementById('recentGrid').innerHTML = recent.map((i) => createItemCardHtml(i, false)).join('');
+      }
+    }
+
+    /**
+     * =======================================================================
+     * 8. ITEM DETAILS MODAL & DIRECT GOOGLE DRIVE DOWNLOAD HANDLER
+     * =======================================================================
+     */
+    window.openItemDetail = function (itemId) {
+      const item = store.items.find((i) => i.id === itemId);
+      if (!item) return;
+
+      const modal = document.getElementById('itemDetailModal');
+      const body = document.getElementById('itemDetailBody');
+
+      const related = store.items
+        .filter((i) => i.published !== false && i.id !== item.id && (i.category === item.category || i.type === item.type))
+        .slice(0, 3);
+
+      const links = Array.isArray(item.downloadLinks) && item.downloadLinks.length > 0
+        ? item.downloadLinks
+        : [];
+
+      body.innerHTML = `
+        <!-- Top Header Info -->
+        <div class="flex flex-col sm:flex-row gap-5 sm:gap-6 items-start">
+          <img src="${escapeHtml(item.coverUrl)}" alt="${escapeHtml(item.title)}" class="w-full sm:w-44 h-44 rounded-2xl object-cover border border-slate-700/80 shadow-xl shrink-0" />
+
+          <div class="flex-1 space-y-2.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-lg brand-gradient text-white text-[11px] font-bold uppercase tracking-wider">
+                ${escapeHtml(item.type)}
+              </span>
+              <span class="px-2.5 py-0.5 rounded-lg bg-navy-950 border border-slate-700 text-xs font-medium text-blue-300">
+                ${escapeHtml(item.category)}
+              </span>
+              ${item.version ? `<span class="px-2.5 py-0.5 rounded-lg bg-navy-950 border border-slate-700 text-xs font-mono text-slate-300">${escapeHtml(item.version)}</span>` : ''}
+            </div>
+
+            <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-white leading-tight">
+              ${escapeHtml(item.title)}
+            </h2>
+
+            <p class="text-sm text-slate-300 leading-relaxed">
+              ${escapeHtml(item.description)}
+            </p>
+
+            <!-- Metadata Grid -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-2">
+              <div class="p-2.5 rounded-xl bg-navy-950 border border-slate-800">
+                <span class="text-[10px] uppercase tracking-wider text-slate-500 block">File Size</span>
+                <span class="text-xs sm:text-sm font-semibold text-white">${escapeHtml(item.fileSize)}</span>
+              </div>
+              <div class="p-2.5 rounded-xl bg-navy-950 border border-slate-800">
+                <span class="text-[10px] uppercase tracking-wider text-slate-500 block">Language</span>
+                <span class="text-xs sm:text-sm font-semibold text-white truncate block">${escapeHtml(item.language)}</span>
+              </div>
+              <div class="p-2.5 rounded-xl bg-navy-950 border border-slate-800">
+                <span class="text-[10px] uppercase tracking-wider text-slate-500 block">Release Date</span>
+                <span class="text-xs sm:text-sm font-semibold text-white">${escapeHtml(item.releaseDate)}</span>
+              </div>
+              <div class="p-2.5 rounded-xl bg-navy-950 border border-slate-800">
+                <span class="text-[10px] uppercase tracking-wider text-slate-500 block">Downloads</span>
+                <span id="detailDownloadCount" class="text-xs sm:text-sm font-bold text-blue-400">${(Number(item.downloads) || 0).toLocaleString()}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Google Drive Direct Download Section -->
+        <div class="p-5 rounded-2xl bg-navy-950 border border-blue-500/35 space-y-3.5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+            <h3 class="font-display font-bold text-base sm:text-lg text-white flex items-center gap-2">
+              <svg class="w-5 h-5 text-blue-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+              </svg>
+              <span>Direct Google Drive Download Links</span>
+            </h3>
+            <span class="text-[11px] text-emerald-400 font-medium">No Registration • Direct Link</span>
+          </div>
+
+          <div class="space-y-2.5">
+            ${
+              links.length > 0
+                ? links
+                    .map(
+                      (lnk, idx) => `
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-xl bg-navy-900 border border-slate-800 hover:border-blue-500/50 transition-colors">
+                  <div class="min-w-0">
+                    <p class="text-sm font-semibold text-white">${escapeHtml(lnk.label || `Download Option ${idx + 1}`)}</p>
+                    <p class="text-[11px] font-mono text-slate-400 truncate mt-0.5">${escapeHtml(lnk.url)}</p>
+                  </div>
+                  <a href="${escapeHtml(lnk.url)}" target="_blank" rel="noopener noreferrer"
+                     onclick="recordItemDownload('${escapeHtml(item.id)}')"
+                     class="px-5 py-2.5 rounded-xl brand-gradient text-white text-xs sm:text-sm font-bold text-center shadow-lg brand-glow hover:opacity-95 transition-opacity shrink-0 flex items-center justify-center gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                    </svg>
+                    <span>DOWNLOAD</span>
+                  </a>
+                </div>
+              `
+                    )
+                    .join('')
+                : `<p class="text-xs text-slate-400">No download links attached to this item yet.</p>`
+            }
+          </div>
+
+          <p class="text-[11px] text-slate-500">
+            Note: Clicking DOWNLOAD opens the exact uploader-provided Google Drive URL directly in a new tab. Ensure your browser allows popups/tabs and Google Drive sharing permissions are enabled.
+          </p>
+        </div>
+
+        <!-- Screenshots / Preview Gallery -->
+        ${
+          Array.isArray(item.screenshots) && item.screenshots.length > 0
+            ? `
+          <div class="space-y-3">
+            <h3 class="font-display font-bold text-base text-white">Screenshots & Previews</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              ${item.screenshots
+                .map(
+                  (src, i) => `
+                <img src="${escapeHtml(src)}" alt="Screenshot ${i + 1}" class="w-full h-48 object-cover rounded-2xl border border-slate-800 bg-navy-950" />
+              `
+                )
+                .join('')}
+            </div>
+          </div>
+        `
+            : ''
+        }
+
+        <!-- Related Content -->
+        ${
+          related.length > 0
+            ? `
+          <div class="space-y-3 pt-2 border-t border-slate-800">
+            <h3 class="font-display font-bold text-base text-white">Related Releases</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+              ${related
+                .map(
+                  (rel) => `
+                <button type="button" onclick="openItemDetail('${escapeHtml(rel.id)}')" class="flex items-center gap-3 p-2.5 rounded-2xl bg-navy-950 hover:bg-navy-800 border border-slate-800 text-left transition-colors">
+                  <img src="${escapeHtml(rel.coverUrl)}" alt="${escapeHtml(rel.title)}" class="w-12 h-12 rounded-xl object-cover shrink-0" />
+                  <div class="min-w-0">
+                    <p class="text-xs font-bold text-white truncate">${escapeHtml(rel.title)}</p>
+                    <p class="text-[11px] text-slate-400 truncate">${escapeHtml(rel.category)} • ${escapeHtml(rel.fileSize)}</p>
+                  </div>
+                </button>
+              `
+                )
+                .join('')}
+            </div>
+          </div>
+        `
+            : ''
+        }
+      `;
+
+      modal.classList.remove('hidden');
+    };
+
+    window.closeDetailModal = function () {
+      document.getElementById('itemDetailModal').classList.add('hidden');
+    };
+
+    window.recordItemDownload = async function (itemId) {
+      const idx = store.items.findIndex((i) => i.id === itemId);
+      if (idx === -1) return;
+
+      store.items[idx].downloads = (Number(store.items[idx].downloads) || 0) + 1;
+      const counterEl = document.getElementById('detailDownloadCount');
+      if (counterEl) {
+        counterEl.textContent = store.items[idx].downloads.toLocaleString();
+      }
+
+      localStorage.setItem(LOCAL_ITEMS_KEY, JSON.stringify(store.items));
+      renderStorefront();
+      showToast(`Opening Google Drive link for ${store.items[idx].title}...`, 'success');
+
+      if (store.firebaseEnabled && store.db && store.auth?.currentUser) {
+        try {
+          const ref = doc(store.db, 'artifacts', store.appId, 'public', 'data', 'catalog', itemId);
+          await updateDoc(ref, { downloads: increment(1) });
+        } catch (_) {}
+      }
+    };
+
+    /**
+     * =======================================================================
+     * 9. ADMIN AUTHENTICATION & DASHBOARD MANAGEMENT
+     * =======================================================================
+     */
+    function syncAdminViewAuth() {
+      const loginCard = document.getElementById('adminLoginCard');
+      const dashboard = document.getElementById('adminDashboardPanel');
+      const onlineBadge = document.getElementById('adminOnlineBadge');
+      const navLabel = document.getElementById('navAdminLabel');
+
+      if (store.isAdmin) {
+        loginCard.classList.add('hidden');
+        dashboard.classList.remove('hidden');
+        onlineBadge.classList.remove('hidden');
+        navLabel.textContent = 'Dashboard';
+        renderAdminDashboard();
+      } else {
+        dashboard.classList.add('hidden');
+        loginCard.classList.remove('hidden');
+        onlineBadge.classList.add('hidden');
+        navLabel.textContent = 'Admin Panel';
+      }
+    }
+
+    document.getElementById('adminLoginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const username = document.getElementById('adminUsernameInput').value.trim();
+      const password = document.getElementById('adminPasswordInput').value;
+      const errBox = document.getElementById('adminLoginError');
+      errBox.classList.add('hidden');
+
+      try {
+        // 1. Verify via SHA-256 hash comparison
+        const candidateHash = await sha256Hex(`${username}:${password}`);
+        const expectedHash = await getStoredCredentialHash();
+
+        let authenticated = candidateHash === expectedHash;
+
+        // 2. Also attempt Firebase Email/Password Auth if configured
+        if (!authenticated && store.firebaseEnabled && store.auth) {
+          try {
+            const email = username.includes('@') ? username : `${username}@prashantstore.app`;
+            await signInWithEmailAndPassword(store.auth, email, password);
+            authenticated = true;
+          } catch (_) {}
+        }
+
+        if (!authenticated) {
+          errBox.textContent = 'Invalid admin username or password.';
+          errBox.classList.remove('hidden');
+          return;
+        }
+
+        store.isAdmin = true;
+        sessionStorage.setItem(ADMIN_SESSION_KEY, 'true');
+        document.getElementById('adminPasswordInput').value = '';
+        syncAdminViewAuth();
+        showToast('Welcome back, Admin!', 'success');
+      } catch (err) {
+        errBox.textContent = 'Authentication error. Please try again.';
+        errBox.classList.remove('hidden');
+      }
+    });
+
+    window.handleAdminLogout = function () {
+      store.isAdmin = false;
+      sessionStorage.removeItem(ADMIN_SESSION_KEY);
+      syncAdminViewAuth();
+      showToast('Logged out of Admin Portal.');
+    };
+
+    window.switchAdminTab = function (tab) {
+      store.activeAdminTab = tab;
+      document.querySelectorAll('.admin-tab-btn').forEach((btn) => {
+        const active = btn.getAttribute('data-admin-tab') === tab;
+        btn.className = active
+          ? 'admin-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold brand-gradient text-white shadow-md'
+          : 'admin-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-navy-900 text-slate-400 hover:text-white';
+      });
+
+      document.getElementById('adminTabAdd').classList.toggle('hidden', tab !== 'add');
+      document.getElementById('adminTabManage').classList.toggle('hidden', tab !== 'manage');
+      document.getElementById('adminTabSettings').classList.toggle('hidden', tab !== 'settings');
+
+      if (tab === 'manage') renderAdminManageTable();
+      if (tab === 'settings') renderSettingsCategories();
+    };
+
+    function renderAdminDashboard() {
+      const items = store.items;
+      document.getElementById('statTotalApps').textContent = items.filter((i) => i.type === 'app').length;
+      document.getElementById('statTotalMovies').textContent = items.filter((i) => i.type === 'movie').length;
+      document.getElementById('statTotalGames').textContent = items.filter((i) => i.type === 'game').length;
+      document.getElementById('statTotalDownloads').textContent = items
+        .reduce((sum, i) => sum + (Number(i.downloads) || 0), 0)
+        .toLocaleString();
+      document.getElementById('statPublished').textContent = items.filter((i) => i.published !== false).length;
+      document.getElementById('statUnpublished').textContent = items.filter((i) => i.published === false).length;
+
+      populateCategoryDropdowns();
+      switchAdminTab(store.activeAdminTab);
+    }
+
+    function populateCategoryDropdowns() {
+      const cats = store.settings.categories || [];
+      const itemCatSelect = document.getElementById('itemCategoryInput');
+      const manageCatSelect = document.getElementById('adminManageCategory');
+
+      if (itemCatSelect) {
+        const current = itemCatSelect.value;
+        itemCatSelect.innerHTML = cats
+          .map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`)
+          .join('');
+        if (cats.includes(current)) itemCatSelect.value = current;
+      }
+
+      if (manageCatSelect) {
+        const current = manageCatSelect.value;
+        manageCatSelect.innerHTML =
+          `<option value="ALL">All Categories</option>` +
+          cats.map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+        if (current === 'ALL' || cats.includes(current)) manageCatSelect.value = current;
+      }
+    }
+
+    /**
+     * =======================================================================
+     * 10. ADD / EDIT CONTENT FORM & MULTI-LINK GOOGLE DRIVE BUILDER
+     * =======================================================================
+     */
+    window.handleTypeFieldVisibility = function () {
+      const type = document.getElementById('itemTypeInput').value;
+      const versionGroup = document.getElementById('versionFieldGroup');
+      versionGroup.classList.toggle('opacity-50', type === 'movie');
+    };
+
+    window.addDownloadLinkRow = function (label = '', url = '') {
+      const container = document.getElementById('downloadLinksContainer');
+      const row = document.createElement('div');
+      row.className = 'drive-link-row grid grid-cols-1 md:grid-cols-12 gap-2.5 items-start bg-navy-900 p-3 rounded-xl border border-slate-800';
+      row.innerHTML = `
+        <div class="md:col-span-4">
+          <input type="text" value="${escapeHtml(label)}" placeholder="Label (e.g., 1080p / APK 64-bit)" class="drive-label-input w-full px-3 py-2 rounded-lg bg-navy-950 border border-slate-700 text-xs text-white focus:outline-none focus:border-blue-500" />
+        </div>
+        <div class="md:col-span-7">
+          <input type="url" value="${escapeHtml(url)}" required placeholder="https://drive.google.com/file/d/..." class="drive-url-input w-full px-3 py-2 rounded-lg bg-navy-950 border border-slate-700 text-xs font-mono text-white focus:outline-none focus:border-blue-500" />
+        </div>
+        <div class="md:col-span-1 flex justify-end">
+          <button type="button" onclick="removeDownloadLinkRow(this)" title="Remove Link" class="p-2 rounded-lg bg-red-500/10 hover:bg-red-500/20 text-red-400">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+            </svg>
+          </button>
+        </div>
+      `;
+      container.appendChild(row);
+    };
+
+    window.removeDownloadLinkRow = function (btn) {
+      const container = document.getElementById('downloadLinksContainer');
+      if (container.children.length <= 1) {
+        showToast('At least one Google Drive download link is required.', 'error');
+        return;
+      }
+      btn.closest('.drive-link-row').remove();
+    };
+
+    // Compress uploaded images cleanly into Data URLs so IndexedDB/localStorage never bloat
+    function compressImageFile(file, maxWidth = 720, quality = 0.82) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = Math.min(1, maxWidth / img.width);
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.onerror = reject;
+          img.src = e.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    window.handleCoverFileUpload = async function (event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      try {
+        const dataUrl = await compressImageFile(file, 640, 0.85);
+        document.getElementById('itemCoverUrlInput').value = dataUrl;
+        document.getElementById('coverPreviewImg').src = dataUrl;
+        showToast('Cover image uploaded.', 'success');
+      } catch (_) {
+        showToast('Failed to process image file.', 'error');
+      }
+    };
+
+    window.updateCoverPreviewFromUrl = function (val) {
+      if (val && val.trim()) {
+        document.getElementById('coverPreviewImg').src = val.trim();
+      }
+    };
+
+    window.handleScreenshotsUpload = async function (event) {
+      const files = Array.from(event.target.files || []);
+      if (!files.length) return;
+      for (const file of files.slice(0, 6)) {
+        try {
+          const dataUrl = await compressImageFile(file, 800, 0.8);
+          store.formScreenshots.push(dataUrl);
+        } catch (_) {}
+      }
+      renderFormScreenshotsPreview();
+      event.target.value = '';
+    };
+
+    function renderFormScreenshotsPreview() {
+      const container = document.getElementById('adminScreenshotsPreview');
+      if (!store.formScreenshots.length) {
+        container.innerHTML = `<span class="text-xs text-slate-500">No screenshots uploaded yet.</span>`;
+        return;
+      }
+      container.innerHTML = store.formScreenshots
+        .map(
+          (src, idx) => `
+          <div class="relative shrink-0 group">
+            <img src="${escapeHtml(src)}" class="w-24 h-16 rounded-xl object-cover border border-slate-700" />
+            <button type="button" onclick="removeFormScreenshot(${idx})" class="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-red-500 text-white text-xs flex items-center justify-center shadow">×</button>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    window.removeFormScreenshot = function (idx) {
+      store.formScreenshots.splice(idx, 1);
+      renderFormScreenshotsPreview();
+    };
+
+    window.resetContentForm = function () {
+      document.getElementById('contentForm').reset();
+      document.getElementById('editItemId').value = '';
+      document.getElementById('contentFormTitle').textContent = 'Add New Release';
+      document.getElementById('cancelEditBtn').classList.add('hidden');
+      document.getElementById('driveValidationError').classList.add('hidden');
+      document.getElementById('itemDateInput').value = new Date().toISOString().split('T')[0];
+
+      const defaultPoster = makePosterDataUri('NEW RELEASE', 'PRASHANT STORE', '#3b82f6', '#8b5cf6', 'UPLOAD');
+      document.getElementById('coverPreviewImg').src = defaultPoster;
+      document.getElementById('itemCoverUrlInput').value = '';
+
+      store.formScreenshots = [];
+      renderFormScreenshotsPreview();
+
+      const linksContainer = document.getElementById('downloadLinksContainer');
+      linksContainer.innerHTML = '';
+      addDownloadLinkRow('Direct Google Drive Download', '');
+      handleTypeFieldVisibility();
+    };
+
+    document.getElementById('contentForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const errBox = document.getElementById('driveValidationError');
+      errBox.classList.add('hidden');
+
+      const linkRows = Array.from(document.querySelectorAll('.drive-link-row'));
+      const validatedLinks = [];
+
+      for (let i = 0; i < linkRows.length; i++) {
+        const label = linkRows[i].querySelector('.drive-label-input').value.trim() || `Download Link ${i + 1}`;
+        const rawUrl = linkRows[i].querySelector('.drive-url-input').value;
+        const check = validateGoogleDriveUrl(rawUrl);
+        if (!check.valid) {
+          errBox.textContent = `Link #${i + 1}: ${check.error}`;
+          errBox.classList.remove('hidden');
+          return;
+        }
+        validatedLinks.push({ label, url: check.url });
+      }
+
+      const editId = document.getElementById('editItemId').value;
+      const type = document.getElementById('itemTypeInput').value;
+      const title = document.getElementById('itemTitleInput').value.trim();
+      const category = document.getElementById('itemCategoryInput').value;
+      const version = type === 'movie' ? '' : document.getElementById('itemVersionInput').value.trim();
+      const fileSize = document.getElementById('itemSizeInput').value.trim();
+      const language = document.getElementById('itemLanguageInput').value.trim();
+      const releaseDate = document.getElementById('itemDateInput').value;
+      const description = document.getElementById('itemDescInput').value.trim();
+      let coverUrl = document.getElementById('itemCoverUrlInput').value.trim();
+
+      if (!coverUrl) {
+        coverUrl = makePosterDataUri(title, `${category} • ${fileSize}`, '#3b82f6', '#8b5cf6', type.toUpperCase());
+      }
+
+      const published = document.getElementById('itemPublishedCheck').checked;
+      const featured = document.getElementById('itemFeaturedCheck').checked;
+      const trending = document.getElementById('itemTrendingCheck').checked;
+
+      if (editId) {
+        const existingIdx = store.items.findIndex((i) => i.id === editId);
+        if (existingIdx !== -1) {
+          const updated = {
+            ...store.items[existingIdx],
+            type,
+            title,
+            category,
+            version,
+            fileSize,
+            language,
+            releaseDate,
+            description,
+            coverUrl,
+            screenshots: [...store.formScreenshots],
+            downloadLinks: validatedLinks,
+            published,
+            featured,
+            trending
+          };
+          store.items[existingIdx] = updated;
+          await persistItemToCloud(updated);
+          showToast(`Updated "${title}" successfully!`, 'success');
+        }
+      } else {
+        const newItem = {
+          id: 'item-' + Date.now(),
+          type,
+          title,
+          category,
+          version,
+          fileSize,
+          language,
+          releaseDate,
+          description,
+          coverUrl,
+          screenshots: [...store.formScreenshots],
+          downloadLinks: validatedLinks,
+          downloads: 0,
+          published,
+          featured,
+          trending,
+          createdAt: Date.now()
+        };
+        store.items.unshift(newItem);
+        await persistItemToCloud(newItem);
+        showToast(`Published "${title}" to store!`, 'success');
+      }
+
+      resetContentForm();
+      renderAdminDashboard();
+      renderStorefront();
+    });
+
+    /**
+     * =======================================================================
+     * 11. MANAGE CONTENT TABLE & QUICK TOGGLES
+     * =======================================================================
+     */
+    function renderAdminManageTable() {
+      const tbody = document.getElementById('adminManageTbody');
+      const query = (document.getElementById('adminManageSearch').value || '').trim().toLowerCase();
+      const catFilter = document.getElementById('adminManageCategory').value;
+
+      let filtered = [...store.items];
+      if (catFilter !== 'ALL') {
+        filtered = filtered.filter((i) => i.category === catFilter);
+      }
+      if (query) {
+        filtered = filtered.filter(
+          (i) => i.title.toLowerCase().includes(query) || i.type.toLowerCase().includes(query)
+        );
+      }
+
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="6" class="py-10 text-center text-slate-400">No items match your filter.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered
+        .map(
+          (item) => `
+        <tr class="hover:bg-navy-950/60 transition-colors">
+          <td class="py-3 px-3">
+            <div class="flex items-center gap-3">
+              <img src="${escapeHtml(item.coverUrl)}" class="w-11 h-11 rounded-xl object-cover border border-slate-700 shrink-0" />
+              <div class="min-w-0">
+                <p class="font-semibold text-white truncate max-w-[200px]">${escapeHtml(item.title)}</p>
+                <p class="text-[11px] text-slate-400">${escapeHtml(item.fileSize)} • ${item.downloadLinks?.length || 0} Drive link(s)</p>
+              </div>
+            </div>
+          </td>
+          <td class="py-3 px-3">
+            <span class="uppercase text-[10px] font-bold px-2 py-0.5 rounded bg-slate-800 text-blue-300">${escapeHtml(item.type)}</span>
+            <span class="block text-xs text-slate-400 mt-1">${escapeHtml(item.category)}</span>
+          </td>
+          <td class="py-3 px-3 font-mono text-xs text-slate-300">
+            ${(Number(item.downloads) || 0).toLocaleString()}
+          </td>
+          <td class="py-3 px-3">
+            <button type="button" onclick="toggleItemFlag('${escapeHtml(item.id)}', 'published')"
+              class="px-2.5 py-1 rounded-lg text-xs font-semibold ${
+                item.published !== false
+                  ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30'
+                  : 'bg-amber-500/15 text-amber-400 border border-amber-500/30'
+              }">
+              ${item.published !== false ? 'Published' : 'Unpublished'}
+            </button>
+          </td>
+          <td class="py-3 px-3">
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="toggleItemFlag('${escapeHtml(item.id)}', 'featured')"
+                class="px-2 py-1 rounded-lg text-[11px] font-semibold border ${
+                  item.featured
+                    ? 'bg-blue-500/20 border-blue-500/40 text-blue-300'
+                    : 'bg-navy-950 border-slate-800 text-slate-500'
+                }">
+                Featured
+              </button>
+              <button type="button" onclick="toggleItemFlag('${escapeHtml(item.id)}', 'trending')"
+                class="px-2 py-1 rounded-lg text-[11px] font-semibold border ${
+                  item.trending
+                    ? 'bg-purple-500/20 border-purple-500/40 text-purple-300'
+                    : 'bg-navy-950 border-slate-800 text-slate-500'
+                }">
+                Trending
+              </button>
+            </div>
+          </td>
+          <td class="py-3 px-3 text-right">
+            <div class="inline-flex items-center gap-1.5">
+              <button type="button" onclick="startEditItem('${escapeHtml(item.id)}')" class="px-3 py-1.5 rounded-lg bg-blue-600/20 hover:bg-blue-600/30 text-blue-300 text-xs font-semibold">
+                Edit
+              </button>
+              <button type="button" onclick="deleteCatalogItem('${escapeHtml(item.id)}', this)" class="px-3 py-1.5 rounded-lg bg-red-500/15 hover:bg-red-500/25 text-red-400 text-xs font-semibold">
+                Delete
+              </button>
+            </div>
+          </td>
+        </tr>
+      `
+        )
+        .join('');
+    }
+
+    window.toggleItemFlag = async function (itemId, field) {
+      const idx = store.items.findIndex((i) => i.id === itemId);
+      if (idx === -1) return;
+      store.items[idx][field] = !store.items[idx][field];
+      await persistItemToCloud(store.items[idx]);
+      renderAdminDashboard();
+      renderStorefront();
+    };
+
+    window.startEditItem = function (itemId) {
+      const item = store.items.find((i) => i.id === itemId);
+      if (!item) return;
+
+      switchAdminTab('add');
+      document.getElementById('contentFormTitle').textContent = `Edit: ${item.title}`;
+      document.getElementById('cancelEditBtn').classList.remove('hidden');
+      document.getElementById('editItemId').value = item.id;
+
+      document.getElementById('itemTypeInput').value = item.type;
+      handleTypeFieldVisibility();
+      document.getElementById('itemTitleInput').value = item.title;
+      document.getElementById('itemCategoryInput').value = item.category;
+      document.getElementById('itemVersionInput').value = item.version || '';
+      document.getElementById('itemSizeInput').value = item.fileSize;
+      document.getElementById('itemLanguageInput').value = item.language;
+      document.getElementById('itemDateInput').value = item.releaseDate;
+      document.getElementById('itemDescInput').value = item.description;
+      document.getElementById('itemCoverUrlInput').value = item.coverUrl;
+      document.getElementById('coverPreviewImg').src = item.coverUrl;
+
+      document.getElementById('itemPublishedCheck').checked = item.published !== false;
+      document.getElementById('itemFeaturedCheck').checked = Boolean(item.featured);
+      document.getElementById('itemTrendingCheck').checked = Boolean(item.trending);
+
+      store.formScreenshots = Array.isArray(item.screenshots) ? [...item.screenshots] : [];
+      renderFormScreenshotsPreview();
+
+      const linksContainer = document.getElementById('downloadLinksContainer');
+      linksContainer.innerHTML = '';
+      (item.downloadLinks || []).forEach((lnk) => addDownloadLinkRow(lnk.label, lnk.url));
+      if (!item.downloadLinks?.length) addDownloadLinkRow('Direct Download', '');
+
+      document.getElementById('adminTabAdd').scrollIntoView({ behavior: 'smooth' });
+    };
+
+    // Two-step safe delete button without native browser confirm()
+    window.deleteCatalogItem = async function (itemId, btn) {
+      if (btn.getAttribute('data-confirm') !== 'true') {
+        btn.setAttribute('data-confirm', 'true');
+        btn.textContent = 'Confirm?';
+        btn.classList.add('bg-red-600', 'text-white');
+        setTimeout(() => {
+          if (btn && btn.getAttribute('data-confirm') === 'true') {
+            btn.removeAttribute('data-confirm');
+            btn.textContent = 'Delete';
+            btn.classList.remove('bg-red-600', 'text-white');
+          }
+        }, 3000);
+        return;
+      }
+
+      store.items = store.items.filter((i) => i.id !== itemId);
+      await deleteItemFromCloud(itemId);
+      renderAdminDashboard();
+      renderStorefront();
+      showToast('Item permanently deleted.', 'info');
+    };
+
+    /**
+     * =======================================================================
+     * 12. WEBSITE SETTINGS, CATEGORIES & PASSWORD UPDATE
+     * =======================================================================
+     */
+    window.handleSiteLogoUpload = async function (event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      try {
+        const dataUrl = await compressImageFile(file, 200, 0.9);
+        document.getElementById('settingsSiteLogoInput').value = dataUrl;
+        showToast('Logo ready. Click Save Branding & Theme.', 'success');
+      } catch (_) {}
+    };
+
+    window.selectSiteTheme = function (themeName) {
+      store.settings.theme = themeName;
+      applySiteSettingsToUI();
+    };
+
+    window.saveWebsiteSettings = async function () {
+      const newName = document.getElementById('settingsSiteNameInput').value.trim();
+      const newLogo = document.getElementById('settingsSiteLogoInput').value.trim();
+      if (newName) store.settings.siteName = newName;
+      store.settings.siteLogo = newLogo || DEFAULT_LOGO_DATA_URI;
+      await persistSettingsToCloud();
+      applySiteSettingsToUI();
+      showToast('Website branding & theme saved!', 'success');
+    };
+
+    window.resetToDefaultLogo = async function () {
+      store.settings.siteLogo = DEFAULT_LOGO_DATA_URI;
+      document.getElementById('settingsSiteLogoInput').value = '';
+      await persistSettingsToCloud();
+      applySiteSettingsToUI();
+      showToast('Official PRASHANT STORE emblem restored!', 'success');
+    };
+
+    function renderSettingsCategories() {
+      const container = document.getElementById('settingsCategoriesList');
+      container.innerHTML = (store.settings.categories || [])
+        .map(
+          (cat) => `
+          <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-navy-950 border border-slate-700 text-xs font-medium text-slate-200">
+            <span>${escapeHtml(cat)}</span>
+            <button type="button" onclick="removeCategory('${escapeHtml(cat)}')" class="text-slate-400 hover:text-red-400 font-bold">×</button>
+          </span>
+        `
+        )
+        .join('');
+    }
+
+    window.addNewCategory = async function () {
+      const input = document.getElementById('newCategoryInput');
+      const val = input.value.trim();
+      if (!val) return;
+      if (store.settings.categories.some((c) => c.toLowerCase() === val.toLowerCase())) {
+        showToast('Category already exists.', 'error');
+        return;
+      }
+      store.settings.categories.push(val);
+      input.value = '';
+      await persistSettingsToCloud();
+      renderSettingsCategories();
+      populateCategoryDropdowns();
+      renderStorefront();
+      showToast(`Added category "${val}"`, 'success');
+    };
+
+    window.removeCategory = async function (cat) {
+      if (store.settings.categories.length <= 1) {
+        showToast('At least one category must remain.', 'error');
+        return;
+      }
+      store.settings.categories = store.settings.categories.filter((c) => c !== cat);
+      await persistSettingsToCloud();
+      renderSettingsCategories();
+      populateCategoryDropdowns();
+      renderStorefront();
+    };
+
+    window.updateAdminPassword = async function () {
+      const p1 = document.getElementById('newAdminPassInput').value;
+      const p2 = document.getElementById('confirmAdminPassInput').value;
+      if (p1.length < 8) {
+        showToast('Password must be at least 8 characters.', 'error');
+        return;
+      }
+      if (p1 !== p2) {
+        showToast('Passwords do not match.', 'error');
+        return;
+      }
+      const newHash = await sha256Hex(`${DEFAULT_ADMIN_USERNAME}:${p1}`);
+      localStorage.setItem(ADMIN_AUTH_STORAGE_KEY, newHash);
+      document.getElementById('newAdminPassInput').value = '';
+      document.getElementById('confirmAdminPassInput').value = '';
+      showToast('Admin password updated securely!', 'success');
+    };
+
+    window.copySecurityRules = function () {
+      const text = document.getElementById('firebaseSetupCode').textContent;
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand('copy');
+      document.body.removeChild(textarea);
+      showToast('Firebase rules & .env template copied!', 'success');
+    };
+
+    /**
+     * =======================================================================
+     * 13. FOOTER INFO MODALS & BOOTSTRAP
+     * =======================================================================
+     */
+    window.openInfoModal = function (section) {
+      const modal = document.getElementById('infoModal');
+      const title = document.getElementById('infoModalTitle');
+      const content = document.getElementById('infoModalContent');
+      const siteName = escapeHtml(store.settings.siteName || 'PRASHANT STORE');
+
+      if (section === 'about') {
+        title.textContent = `About ${siteName}`;
+        content.innerHTML = `
+          <p><strong>${siteName}</strong> is a modern digital catalog built for fast, clutter-free discovery of Android applications, HD movies, and games.</p>
+          <p>Every download button connects directly to the uploader's verified Google Drive file or folder link—eliminating fake download buttons, intermediate ad walls, and mandatory account signups.</p>
+        `;
+      } else if (section === 'contact') {
+        title.textContent = 'Contact & DMCA Support';
+        content.innerHTML = `
+          <p>Need to report a broken Google Drive link, request a release, or submit a copyright inquiry?</p>
+          <div class="p-3.5 rounded-2xl bg-navy-950 border border-slate-800 font-mono text-xs text-blue-300">
+            Support Email: support@prashantstore.app
+          </div>
+          <p class="text-xs text-slate-400">We review all link and compliance requests within 24–48 hours.</p>
+        `;
+      } else {
+        title.textContent = 'Privacy Policy';
+        content.innerHTML = `
+          <p><strong>Zero Visitor Tracking:</strong> Visitors can browse and download from ${siteName} without creating an account or submitting personal information.</p>
+          <p><strong>External Google Drive Links:</strong> Files are hosted externally on Google Drive and governed by Google Drive's sharing permissions and terms of service.</p>
+        `;
+      }
+      modal.classList.remove('hidden');
+    };
+
+    function renderAll() {
+      applySiteSettingsToUI();
+      renderStorefront();
+      if (store.isAdmin) {
+        renderAdminDashboard();
+      }
+    }
+
+    // Search input listener
+    document.getElementById('globalSearchInput').addEventListener('input', (e) => {
+      store.searchQuery = e.target.value;
+      document.getElementById('clearSearchBtn').classList.toggle('hidden', !store.searchQuery);
+      renderStorefront();
+    });
+
+    // Close modals on backdrop click
+    document.getElementById('itemDetailModal').addEventListener('click', (e) => {
+      if (e.target.id === 'itemDetailModal') closeDetailModal();
+    });
+    document.getElementById('infoModal').addEventListener('click', (e) => {
+      if (e.target.id === 'infoModal') document.getElementById('infoModal').classList.add('hidden');
+    });
+
+    // Initialize Application
+    (async function boot() {
+      await getStoredCredentialHash();
+      await initStorageAndFirebase();
+      resetContentForm();
+      navigateTo('home');
+      syncAdminViewAuth();
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
+```

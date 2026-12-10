@@ -2,13 +2,9 @@
 <!DOCTYPE html>
 <html lang="en" class="dark">
 <head>
-  <head>
-  <meta charset="UTF-8">
-  <meta name="google-site-verification" content="YOUR_VERIFICATION_CODE">
-  <title>PRASHANT STORE</title>
-</head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="oE29EHBOSsQNuEKml1CFomL8SfLZK0i6ZtUsPFmK3P0" />
   <title>PRASHANT STORE — Apps, Movies & Games Hub</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -572,21 +568,36 @@
               </div>
 
               <div>
-                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Website Logo (Upload, URL, or Default Emblem)</label>
-                <div class="flex flex-wrap items-center gap-2.5">
-                  <label class="px-3.5 py-2 rounded-xl bg-navy-950 border border-slate-700 hover:border-blue-500 text-xs font-semibold text-slate-200 cursor-pointer shrink-0">
-                    Upload Logo
-                    <input type="file" accept="image/*" class="hidden" onchange="handleSiteLogoUpload(event)" />
-                  </label>
-                  <button type="button" onclick="resetToDefaultLogo()" class="px-3 py-2 rounded-xl bg-blue-600/20 hover:bg-blue-600/30 border border-blue-500/40 text-xs font-semibold text-blue-300 shrink-0">
-                    Use Official Emblem
-                  </button>
-                  <input id="settingsSiteLogoInput" type="text" placeholder="Official Circular Emblem Active" class="w-full px-3.5 py-2 rounded-xl bg-navy-950 border border-slate-700 text-xs text-white focus:outline-none focus:border-blue-500" />
+                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Release Date</label>
+                <input id="itemDateInput" type="date" class="w-full px-4 py-3 rounded-xl bg-navy-950 border border-slate-700/80 text-white text-sm focus:outline-none focus:border-blue-500" />
+              </div>
+            </div>
+
+            <!-- Row 3: Description -->
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Description *</label>
+              <textarea id="itemDescInput" rows="3" required placeholder="Write a concise, helpful overview of features, quality, or installation notes..." class="w-full px-4 py-3 rounded-xl bg-navy-950 border border-slate-700/80 text-white text-sm focus:outline-none focus:border-blue-500"></textarea>
+            </div>
+
+            <!-- Row 4: Cover Icon / Poster + Screenshots -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              <!-- Cover / Poster Uploader -->
+              <div class="p-4 rounded-2xl bg-navy-950/70 border border-slate-800 space-y-3">
+                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300">App Icon / Movie Poster</label>
+                <div class="flex items-center gap-4">
+                  <img id="coverPreviewImg" src="" alt="Cover Preview" class="w-20 h-20 rounded-2xl object-cover bg-navy-900 border border-slate-700 shrink-0" />
+                  <div class="flex-1 space-y-2">
+                    <label class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold cursor-pointer transition-colors">
+                      <span>Upload Image</span>
+                      <input id="coverFileInput" type="file" accept="image/*" class="hidden" onchange="handleCoverFileUpload(event)" />
+                    </label>
+                    <input id="itemCoverUrlInput" type="text" oninput="updateCoverPreviewFromUrl(this.value)" placeholder="Or paste image URL (auto-generated if blank)" class="w-full px-3 py-2 rounded-xl bg-navy-900 border border-slate-700 text-xs text-white focus:outline-none focus:border-blue-500" />
+                  </div>
                 </div>
               </div>
 
               <!-- Screenshots Uploader -->
-              <div class="space-y-3">
+              <div class="p-4 rounded-2xl bg-navy-950/70 border border-slate-800 space-y-3">
                 <div class="flex items-center justify-between">
                   <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300">Screenshots / Preview Images</label>
                   <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold cursor-pointer transition-colors">
@@ -641,8 +652,9 @@
             </div>
 
             <!-- Submit Button -->
-            <div class="pt-2 flex items-center gap-3">
-              <button type="submit" class="px-6 py-3 rounded-xl brand-gradient text-white font-semibold text-sm shadow-lg brand-glow hover:opacity-95 transition-opacity">
+            <div id="contentFormFeedback" class="hidden rounded-xl px-4 py-3 text-xs font-medium border"></div>
+            <div class="pt-2 flex flex-wrap items-center gap-3">
+              <button id="savePublishSubmitBtn" type="submit" class="px-6 py-3 rounded-xl brand-gradient text-white font-semibold text-sm shadow-lg brand-glow hover:opacity-95 transition-opacity">
                 Save & Publish Item
               </button>
               <button type="button" onclick="resetContentForm()" class="px-4 py-3 rounded-xl bg-navy-900 border border-slate-700 text-slate-300 text-sm font-medium hover:text-white">
@@ -1235,9 +1247,16 @@ service cloud.firestore {
      * =======================================================================
      */
     function validateGoogleDriveUrl(rawUrl) {
-      const trimmed = (rawUrl || '').trim();
+      let trimmed = (rawUrl || '').trim();
       if (!trimmed) {
         return { valid: false, error: 'Google Drive URL cannot be empty.' };
+      }
+
+      // Support accidental uppercase scheme or missing https:// on drive.google.com links
+      if (/^drive\.google\.com\/|^docs\.google\.com\//i.test(trimmed)) {
+        trimmed = 'https://' + trimmed;
+      } else if (/^https?:\/\//i.test(trimmed)) {
+        trimmed = trimmed.replace(/^https?:\/\//i, (m) => m.toLowerCase());
       }
 
       let parsed;
@@ -1261,8 +1280,11 @@ service cloud.firestore {
 
       const path = parsed.pathname;
       const hasFileId =
-        /\/file\/d\/[a-zA-Z0-9_-]{10,}/.test(path) ||
-        /\/drive\/(u\/\d+\/)?folders\/[a-zA-Z0-9_-]{10,}/.test(path) ||
+        /\/file\/d\/[a-zA-Z0-9_-]{8,}/.test(path) ||
+        /\/document\/d\/[a-zA-Z0-9_-]{8,}/.test(path) ||
+        /\/spreadsheets\/d\/[a-zA-Z0-9_-]{8,}/.test(path) ||
+        /\/presentation\/d\/[a-zA-Z0-9_-]{8,}/.test(path) ||
+        /\/drive\/(u\/\d+\/)?folders\/[a-zA-Z0-9_-]{8,}/.test(path) ||
         parsed.searchParams.has('id');
 
       if (!hasFileId) {
@@ -1274,6 +1296,69 @@ service cloud.firestore {
 
       // Return exact trimmed URL untouched
       return { valid: true, url: trimmed };
+    }
+
+    /**
+     * =======================================================================
+     * 4B. SAFE STORAGE PERSISTENCE (LOCALSTORAGE + INDEXEDDB QUOTA FALLBACK)
+     * =======================================================================
+     */
+    const IDB_DB_NAME = 'PrashantStoreIDB_v1';
+    const IDB_STORE_NAME = 'kv_store';
+
+    function openStoreIdb() {
+      return new Promise((resolve, reject) => {
+        if (typeof indexedDB === 'undefined') {
+          reject(new Error('IndexedDB unavailable'));
+          return;
+        }
+        const req = indexedDB.open(IDB_DB_NAME, 1);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains(IDB_STORE_NAME)) {
+            db.createObjectStore(IDB_STORE_NAME);
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function idbSetItem(key, value) {
+      try {
+        const db = await openStoreIdb();
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction(IDB_STORE_NAME, 'readwrite');
+          tx.objectStore(IDB_STORE_NAME).put(value, key);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+        });
+      } catch (_) {}
+    }
+
+    async function idbGetItem(key) {
+      try {
+        const db = await openStoreIdb();
+        return await new Promise((resolve, reject) => {
+          const tx = db.transaction(IDB_STORE_NAME, 'readonly');
+          const req = tx.objectStore(IDB_STORE_NAME).get(key);
+          req.onsuccess = () => resolve(req.result ?? null);
+          req.onerror = () => reject(req.error);
+        });
+      } catch (_) {
+        return null;
+      }
+    }
+
+    async function safeWriteStorage(key, rawString) {
+      await idbSetItem(key, rawString);
+      try {
+        localStorage.setItem(key, rawString);
+        return { ok: true, backend: 'localStorage+idb' };
+      } catch (_) {
+        // Fallback when localStorage quota is exceeded (e.g., large uploaded images on mobile)
+        return { ok: true, backend: 'indexedDB' };
+      }
     }
 
     /**
@@ -1296,6 +1381,7 @@ service cloud.firestore {
       activeCategory: 'ALL',
       searchQuery: '',
       sortBy: 'latest',
+      lastSavedItemId: '',
       isAdmin: sessionStorage.getItem(ADMIN_SESSION_KEY) === 'true',
       activeAdminTab: 'add',
       formScreenshots: [],
@@ -1308,21 +1394,22 @@ service cloud.firestore {
     async function initStorageAndFirebase() {
       // Load local settings & catalog first for instant zero-flicker render
       try {
-        const savedSettings = localStorage.getItem(LOCAL_SETTINGS_KEY);
-        if (savedSettings) {
-          const parsed = JSON.parse(savedSettings);
+        const savedSettingsRaw = localStorage.getItem(LOCAL_SETTINGS_KEY) || (await idbGetItem(LOCAL_SETTINGS_KEY));
+        if (savedSettingsRaw) {
+          const parsed = typeof savedSettingsRaw === 'string' ? JSON.parse(savedSettingsRaw) : savedSettingsRaw;
           store.settings = {
             ...store.settings,
             ...parsed,
             siteLogo: parsed.siteLogo || DEFAULT_LOGO_DATA_URI
           };
         }
-        const savedItems = localStorage.getItem(LOCAL_ITEMS_KEY);
-        if (savedItems) {
-          store.items = JSON.parse(savedItems);
+        const savedItemsRaw = localStorage.getItem(LOCAL_ITEMS_KEY) || (await idbGetItem(LOCAL_ITEMS_KEY));
+        if (savedItemsRaw) {
+          const parsedItems = typeof savedItemsRaw === 'string' ? JSON.parse(savedItemsRaw) : savedItemsRaw;
+          store.items = Array.isArray(parsedItems) ? parsedItems : [...INITIAL_SAMPLE_ITEMS];
         } else {
           store.items = [...INITIAL_SAMPLE_ITEMS];
-          localStorage.setItem(LOCAL_ITEMS_KEY, JSON.stringify(store.items));
+          await safeWriteStorage(LOCAL_ITEMS_KEY, JSON.stringify(store.items));
         }
       } catch (_) {
         store.items = [...INITIAL_SAMPLE_ITEMS];
@@ -1382,17 +1469,18 @@ service cloud.firestore {
     }
 
     async function persistItemToCloud(item) {
-      localStorage.setItem(LOCAL_ITEMS_KEY, JSON.stringify(store.items));
+      const writeResult = await safeWriteStorage(LOCAL_ITEMS_KEY, JSON.stringify(store.items));
       if (store.firebaseEnabled && store.db && store.auth?.currentUser) {
         try {
           const ref = doc(store.db, 'artifacts', store.appId, 'public', 'data', 'catalog', item.id);
           await setDoc(ref, item);
         } catch (_) {}
       }
+      return writeResult;
     }
 
     async function deleteItemFromCloud(itemId) {
-      localStorage.setItem(LOCAL_ITEMS_KEY, JSON.stringify(store.items));
+      await safeWriteStorage(LOCAL_ITEMS_KEY, JSON.stringify(store.items));
       if (store.firebaseEnabled && store.db && store.auth?.currentUser) {
         try {
           const ref = doc(store.db, 'artifacts', store.appId, 'public', 'data', 'catalog', itemId);
@@ -1402,7 +1490,7 @@ service cloud.firestore {
     }
 
     async function persistSettingsToCloud() {
-      localStorage.setItem(LOCAL_SETTINGS_KEY, JSON.stringify(store.settings));
+      await safeWriteStorage(LOCAL_SETTINGS_KEY, JSON.stringify(store.settings));
       if (store.firebaseEnabled && store.db && store.auth?.currentUser) {
         try {
           const ref = doc(store.db, 'artifacts', store.appId, 'public', 'data', 'settings', 'general');
@@ -1579,74 +1667,12 @@ service cloud.firestore {
           : item.type === 'movie'
           ? 'bg-purple-500/20 text-purple-300 border-purple-500/30'
           : 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30';
+      const isHighlighted = store.lastSavedItemId && store.lastSavedItemId === item.id;
 
       return `
-        <article onclick="openItemDetail('${escapeHtml(item.id)}')" class="store-card rounded-2xl overflow-hidden cursor-pointer flex flex-col justify-between group">
-          <div>
-            <!-- Thumbnail Poster -->
-            <div class="relative ${isFeaturedLarge ? 'aspect-[16/9]' : 'aspect-[16/10]'} bg-navy-950 overflow-hidden">
-              <img src="${escapeHtml(item.coverUrl)}" alt="${escapeHtml(item.title)}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
-              <div class="absolute inset-0 bg-gradient-to-t from-navy-900 via-transparent to-transparent opacity-80"></div>
-
-              <div class="absolute top-3 left-3 flex items-center gap-1.5">
-                <span class="px-2.5 py-0.5 rounded-lg border text-[10px] font-bold tracking-wider ${typeColor}">
-                  ${typeLabel}
-                </span>
-                ${item.trending ? `<span class="px-2 py-0.5 rounded-lg bg-amber-500/20 border border-amber-500/40 text-amber-300 text-[10px] font-bold">HOT</span>` : ''}
-              </div>
-
-              <div class="absolute bottom-2.5 right-3 px-2 py-0.5 rounded-md bg-black/70 backdrop-blur-md text-[11px] font-medium text-slate-200">
-                ${escapeHtml(item.fileSize)}
-              </div>
-            </div>
-
-            <!-- Card Body -->
-            <div class="p-4">
-              <div class="flex items-center justify-between gap-2 text-[11px] text-slate-400 mb-1">
-                <span class="truncate font-medium text-blue-400">${escapeHtml(item.category)}</span>
-                ${item.version ? `<span class="font-mono text-slate-400 shrink-0">${escapeHtml(item.version)}</span>` : `<span>${escapeHtml(item.releaseDate)}</span>`}
-              </div>
-
-              <h3 class="font-display font-bold text-base sm:text-lg text-white group-hover:text-blue-300 transition-colors line-clamp-1">
-                ${escapeHtml(item.title)}
-              </h3>
-
-              <p class="text-xs text-slate-400 mt-1.5 line-clamp-2 leading-relaxed">
-                ${escapeHtml(item.description)}
-              </p>
-            </div>
-          </div>
-
-          <!-- Card Footer -->
-          <div class="px-4 pb-4 pt-2 flex items-center justify-between border-t border-slate-800/60 mt-1">
-            <div class="flex items-center gap-1.5 text-xs text-slate-400">
-              <svg class="w-3.5 h-3.5 text-blue-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
-              </svg>
-              <span>${formatDownloads(item.downloads)}</span>
-            </div>
-
-            <span class="px-3 py-1.5 rounded-xl brand-gradient text-white text-xs font-semibold shadow-sm group-hover:opacity-95">
-              Download
-            </span>
-          </div>
-        </article>
-      `;
-    }
-
-    function renderCategoryPills() {
-      const container = document.getElementById('categoryPillsContainer');
-      const allCats = ['ALL', ...(store.settings.categories || [])];
-      container.innerHTML = allCats
-        .map((cat) => {
-          const isActive = store.activeCategory === cat;
-          return `
-            <button type="button" onclick="selectCategory('${escapeHtml(cat)}')"
-              class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all ${
-                isActive
-                  ? 'brand-gradient text-white shadow-md'
-                  : 'bg-navy-900 hover:bg-navy-800 border border-slate-800 text-slate-300'
-              }">
+        <article onclick="openItemDetail('${escapeHtml(item.id)}')" class="store-card rounded-2xl overflow-hidden cursor-pointer flex flex-col justify-between group ${
+          isHighlighted ? 'ring-2 ring-emerald-400 border-emerald-400/70' : ''
+        }">
               ${cat === 'ALL' ? 'All Categories' : escapeHtml(cat)}
             </button>
           `;
@@ -1941,7 +1967,7 @@ service cloud.firestore {
         counterEl.textContent = store.items[idx].downloads.toLocaleString();
       }
 
-      localStorage.setItem(LOCAL_ITEMS_KEY, JSON.stringify(store.items));
+      await safeWriteStorage(LOCAL_ITEMS_KEY, JSON.stringify(store.items));
       renderStorefront();
       showToast(`Opening Google Drive link for ${store.items[idx].title}...`, 'success');
 
@@ -2096,10 +2122,10 @@ service cloud.firestore {
       row.className = 'drive-link-row grid grid-cols-1 md:grid-cols-12 gap-2.5 items-start bg-navy-900 p-3 rounded-xl border border-slate-800';
       row.innerHTML = `
         <div class="md:col-span-4">
-          <input type="text" value="${escapeHtml(label)}" placeholder="Label (e.g., 1080p / APK 64-bit)" class="drive-label-input w-full px-3 py-2 rounded-lg bg-navy-950 border border-slate-700 text-xs text-white focus:outline-none focus:border-blue-500" />
+          <input type="text" value="${escapeHtml(label)}" placeholder="Label (optional, auto-filled if blank)" class="drive-label-input w-full px-3 py-2 rounded-lg bg-navy-950 border border-slate-700 text-xs text-white focus:outline-none focus:border-blue-500" />
         </div>
         <div class="md:col-span-7">
-          <input type="url" value="${escapeHtml(url)}" required placeholder="https://drive.google.com/file/d/..." class="drive-url-input w-full px-3 py-2 rounded-lg bg-navy-950 border border-slate-700 text-xs font-mono text-white focus:outline-none focus:border-blue-500" />
+          <input type="text" inputmode="url" value="${escapeHtml(url)}" required placeholder="https://drive.google.com/file/d/..." class="drive-url-input w-full px-3 py-2 rounded-lg bg-navy-950 border border-slate-700 text-xs font-mono text-white focus:outline-none focus:border-blue-500" />
         </div>
         <div class="md:col-span-1 flex justify-end">
           <button type="button" onclick="removeDownloadLinkRow(this)" title="Remove Link" class="p-2 rounded-lg bg-red-500/10 hover:bg-red-500/20 text-red-400">
@@ -2111,37 +2137,189 @@ service cloud.firestore {
       `;
       container.appendChild(row);
     };
+    function showContentFormFeedback(message, isError = false) {
+      const box = document.getElementById('contentFormFeedback');
+      if (!box) return;
+      box.textContent = message;
+      box.className = `rounded-xl px-4 py-3 text-xs font-medium border ${
+        isError
+          ? 'bg-red-500/15 border-red-500/40 text-red-300'
+          : 'bg-emerald-500/15 border-emerald-500/40 text-emerald-300'
+      }`;
+      box.classList.remove('hidden');
+      box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
 
-    window.removeDownloadLinkRow = function (btn) {
-      const container = document.getElementById('downloadLinksContainer');
-      if (container.children.length <= 1) {
-        showToast('At least one Google Drive download link is required.', 'error');
+    document.getElementById('contentForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const errBox = document.getElementById('driveValidationError');
+      const feedbackBox = document.getElementById('contentFormFeedback');
+      const submitBtn = document.getElementById('savePublishSubmitBtn');
+      errBox.classList.add('hidden');
+      if (feedbackBox) feedbackBox.classList.add('hidden');
+
+      // Close mobile menu drawer if open so it never blocks mobile clicks or views
+      toggleMobileMenu(false);
+
+      const title = document.getElementById('itemTitleInput').value.trim();
+      const type = document.getElementById('itemTypeInput').value;
+      const category =
+        document.getElementById('itemCategoryInput').value ||
+        (store.settings.categories && store.settings.categories[0]) ||
+        'Utilities';
+      const version = type === 'movie' ? '' : document.getElementById('itemVersionInput').value.trim();
+      const fileSize = document.getElementById('itemSizeInput').value.trim() || 'Direct File';
+      const language = document.getElementById('itemLanguageInput').value.trim() || 'English';
+      const releaseDate = document.getElementById('itemDateInput').value || new Date().toISOString().split('T')[0];
+      const description =
+        document.getElementById('itemDescInput').value.trim() ||
+        `${title} — Available for direct download on ${store.settings.siteName || 'PRASHANT STORE'}.`;
+
+      if (!title) {
+        const msg = 'Please enter a Name / Title before publishing.';
+        errBox.textContent = msg;
+        errBox.classList.remove('hidden');
+        showContentFormFeedback(msg, true);
+        showToast(msg, 'error');
         return;
       }
-      btn.closest('.drive-link-row').remove();
-    };
 
-    // Compress uploaded images cleanly into Data URLs so IndexedDB/localStorage never bloat
-    function compressImageFile(file, maxWidth = 720, quality = 0.82) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = (e) => {
-          const img = new Image();
-          img.onload = () => {
-            const scale = Math.min(1, maxWidth / img.width);
-            const canvas = document.createElement('canvas');
-            canvas.width = Math.round(img.width * scale);
-            canvas.height = Math.round(img.height * scale);
-            const ctx = canvas.getContext('2d');
-            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-            resolve(canvas.toDataURL('image/jpeg', quality));
+      const linkRows = Array.from(document.querySelectorAll('.drive-link-row'));
+      const validatedLinks = [];
+
+      for (let i = 0; i < linkRows.length; i++) {
+        const rawLabel = linkRows[i].querySelector('.drive-label-input').value.trim();
+        const defaultLabel =
+          type === 'app'
+            ? `Direct APK Download${linkRows.length > 1 ? ` (${i + 1})` : ''}`
+            : type === 'movie'
+            ? `Direct Movie Download${linkRows.length > 1 ? ` (${i + 1})` : ''}`
+            : `Direct Game Download${linkRows.length > 1 ? ` (${i + 1})` : ''}`;
+        const label = rawLabel || defaultLabel;
+        const rawUrl = linkRows[i].querySelector('.drive-url-input').value;
+        const check = validateGoogleDriveUrl(rawUrl);
+        if (!check.valid) {
+          const msg = `Link #${i + 1}: ${check.error}`;
+          errBox.textContent = msg;
+          errBox.classList.remove('hidden');
+          showContentFormFeedback(msg, true);
+          showToast(msg, 'error');
+          return;
+        }
+        validatedLinks.push({ label, url: check.url });
+      }
+
+      if (validatedLinks.length === 0) {
+        const msg = 'Please add at least one valid Google Drive download link.';
+        errBox.textContent = msg;
+        errBox.classList.remove('hidden');
+        showContentFormFeedback(msg, true);
+        showToast(msg, 'error');
+        return;
+      }
+
+      const originalBtnText = submitBtn ? submitBtn.textContent : 'Save & Publish Item';
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Publishing...';
+      }
+
+      try {
+        const editId = document.getElementById('editItemId').value;
+        let coverUrl = document.getElementById('itemCoverUrlInput').value.trim();
+
+        if (!coverUrl) {
+          coverUrl = makePosterDataUri(title, `${category} • ${fileSize}`, '#3b82f6', '#8b5cf6', type.toUpperCase());
+        }
+
+        const published = document.getElementById('itemPublishedCheck').checked;
+        const featured = document.getElementById('itemFeaturedCheck').checked;
+        const trending = document.getElementById('itemTrendingCheck').checked;
+
+        let savedItemId = editId;
+
+        if (editId) {
+          const existingIdx = store.items.findIndex((i) => i.id === editId);
+          if (existingIdx !== -1) {
+            const updated = {
+              ...store.items[existingIdx],
+              type,
+              title,
+              category,
+              version,
+              fileSize,
+              language,
+              releaseDate,
+              description,
+              coverUrl,
+              screenshots: [...store.formScreenshots],
+              downloadLinks: validatedLinks,
+              published,
+              featured,
+              trending
+            };
+            store.items[existingIdx] = updated;
+            await persistItemToCloud(updated);
+            store.lastSavedItemId = updated.id;
+            showToast(`Updated "${title}" successfully!`, 'success');
+          }
+        } else {
+          const newItem = {
+            id: 'item-' + Date.now(),
+            type,
+            title,
+            category,
+            version,
+            fileSize,
+            language,
+            releaseDate,
+            description,
+            coverUrl,
+            screenshots: [...store.formScreenshots],
+            downloadLinks: validatedLinks,
+            downloads: 0,
+            published,
+            featured,
+            trending,
+            createdAt: Date.now()
           };
-          img.onerror = reject;
-          img.src = e.target.result;
-        };
-        reader.onerror = reject;
-        reader.readAsDataURL(file);
-      });
+          savedItemId = newItem.id;
+          store.items.unshift(newItem);
+          await persistItemToCloud(newItem);
+          store.lastSavedItemId = newItem.id;
+          showToast(
+            published ? `"${title}" published live to PRASHANT STORE!` : `Saved "${title}" as Unpublished draft.`,
+            'success'
+          );
+        }
+
+        resetContentForm();
+        renderAdminDashboard();
+        renderStorefront();
+
+        if (published) {
+          // Ensure active filters do not hide the newly published item, then switch to Storefront
+          store.activeCategory = 'ALL';
+          store.searchQuery = '';
+          document.getElementById('globalSearchInput').value = '';
+          document.getElementById('clearSearchBtn').classList.add('hidden');
+          navigateTo('home');
+          showToast(`"${title}" is now visible on Home & ${type.toUpperCase()}S!`, 'success');
+        } else {
+          switchAdminTab('manage');
+          showContentFormFeedback(`Saved "${title}" in Manage Content (Unpublished).`, false);
+        }
+      } catch (err) {
+        const msg = `Could not save item: ${err && err.message ? err.message : 'Storage error'}`;
+        showContentFormFeedback(msg, true);
+        showToast(msg, 'error');
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = originalBtnText;
+        }
+      }
+    });
     }
 
     window.handleCoverFileUpload = async function (event) {

@@ -1,11 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="en" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="google-site-verification" content="oE29EHBOSsQNuEKml1CFomL8SfLZK0i6ZtUsPFmK3P0" />
-  <meta name="description" content="PRASHANT STORE — Free & Direct Google Drive Downloads for Android Apps, HD Movies, and Games." />
+  <meta name="description" content="PRASHANT STORE — Free & Direct Downloads for Android Apps, HD Movies, and Games." />
   <title>PRASHANT STORE — Apps, Movies & Games Direct Download</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -225,14 +224,14 @@
 
           <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-navy-900/90 border border-slate-700/70 text-xs font-medium text-blue-300 mb-5">
             <span id="publicCloudDot" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-            <span id="publicCloudLabel">Direct Google Drive Links • Free & Instant Access</span>
+            <span id="publicCloudLabel">Direct Links • Free & Instant Access</span>
           </div>
 
           <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-6xl tracking-tight text-white max-w-4xl mx-auto leading-[1.12]">
             Welcome to <span id="heroBrandName" class="brand-text-gradient">PRASHANT STORE</span>
           </h1>
           <p class="mt-4 text-sm sm:text-lg text-slate-400 max-w-2xl mx-auto leading-relaxed">
-            Discover curated Android apps, blockbuster HD movies, and high-octane games with fast, direct Google Drive downloads — zero registration required.
+            Discover curated Android apps, blockbuster HD movies, and high-octane games with fast, direct downloads — zero registration required.
           </p>
 
           <!-- Search Bar -->
@@ -396,7 +395,7 @@
         <div class="text-center mb-6">
           <div id="adminLoginLogoContainer" class="w-20 h-20 rounded-full bg-black flex items-center justify-center text-white mx-auto mb-4 shadow-lg brand-glow overflow-hidden"></div>
           <h2 class="font-display font-bold text-2xl text-white">Admin Portal</h2>
-          <p class="text-xs sm:text-sm text-slate-400 mt-1">Sign in to manage apps, movies, games & Google Drive links</p>
+          <p class="text-xs sm:text-sm text-slate-400 mt-1">Sign in to manage apps, movies, games & direct download links</p>
         </div>
 
         <form id="adminLoginForm" class="space-y-4">
@@ -503,7 +502,7 @@
           <div class="flex items-center justify-between mb-6">
             <div>
               <h3 id="contentFormTitle" class="font-display font-bold text-xl text-white">Add New Release</h3>
-              <p class="text-xs text-slate-400 mt-0.5">Upload icons/posters, screenshots, metadata, and verified Google Drive download links</p>
+              <p class="text-xs text-slate-400 mt-0.5">Upload icons/posters, screenshots, metadata, and verified direct download links</p>
             </div>
             <button id="cancelEditBtn" type="button" onclick="resetContentForm()" class="hidden px-3.5 py-1.5 rounded-xl bg-slate-800 text-xs font-semibold text-slate-300 hover:text-white">
               Cancel Edit
@@ -594,7 +593,7 @@
               </div>
             </div>
 
-            <!-- Google Drive Download Links -->
+            <!-- Direct Download Links -->
             <div class="p-4 sm:p-5 rounded-2xl bg-navy-950/90 border border-blue-500/30 space-y-4">
               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div>
@@ -602,9 +601,9 @@
                     <svg class="w-4 h-4 text-blue-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                       <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
                     </svg>
-                    <span>Google Drive Direct Download Links *</span>
+                    <span>Direct Download Links *</span>
                   </h4>
-                  <p class="text-xs text-slate-400 mt-0.5">Exact original Google Drive URLs are saved verbatim without modification or redirect.</p>
+                  <p class="text-xs text-slate-400 mt-0.5">Any direct download URL (Drive, MediaFire, Mega, Telegram, Terabox, APK/MP4 link, etc.) is saved verbatim.</p>
                 </div>
                 <button type="button" onclick="addDownloadLinkRow()" class="px-3.5 py-2 rounded-xl bg-blue-600/20 hover:bg-blue-600/30 border border-blue-500/40 text-blue-300 text-xs font-semibold shrink-0">
                   + Add Another Mirror / Quality
@@ -823,7 +822,7 @@ service cloud.firestore {
         <div id="footerLogoContainer" class="w-11 h-11 rounded-full bg-black flex items-center justify-center text-white font-display font-bold text-base overflow-hidden shrink-0"></div>
         <div>
           <p id="footerBrandName" class="font-display font-bold text-white text-base">PRASHANT STORE</p>
-          <p class="text-xs text-slate-500">© 2026 All Rights Reserved. Direct Google Drive Distribution.</p>
+          <p class="text-xs text-slate-500">© 2026 All Rights Reserved. Direct Link Distribution.</p>
         </div>
       </div>
 
@@ -991,7 +990,6 @@ service cloud.firestore {
         ctx.fillStyle = sky;
         ctx.fillRect(0, 0, size, size);
 
-        // Snow mountain on right
         ctx.fillStyle = '#1e3a6e';
         ctx.beginPath();
         ctx.moveTo(275, 260);
@@ -1011,7 +1009,6 @@ service cloud.firestore {
         ctx.closePath();
         ctx.fill();
 
-        // Pine trees on left
         ctx.fillStyle = '#040814';
         [
           [75, 260, 95, 205, 115, 260],
@@ -1026,7 +1023,6 @@ service cloud.firestore {
           ctx.fill();
         });
 
-        // Hooded character silhouette
         ctx.fillStyle = '#090d16';
         ctx.beginPath();
         ctx.moveTo(168, 285);
@@ -1047,7 +1043,6 @@ service cloud.firestore {
         ctx.fillRect(0, 245, size, 267);
         ctx.restore();
 
-        // Neon cyan-to-purple outer ring
         const ringGrad = ctx.createLinearGradient(0, 150, size, 360);
         ringGrad.addColorStop(0, '#00d2ff');
         ringGrad.addColorStop(0.5, '#3b82f6');
@@ -1059,7 +1054,6 @@ service cloud.firestore {
         ctx.arc(cx, cy, 238, 0, Math.PI * 2);
         ctx.stroke();
 
-        // Glowing white crown above
         ctx.fillStyle = '#ffffff';
         ctx.beginPath();
         ctx.moveTo(220, 92);
@@ -1078,7 +1072,6 @@ service cloud.firestore {
           ctx.fill();
         });
 
-        // PRASHANT bold white brush typography
         ctx.save();
         ctx.font = 'italic 900 66px "Plus Jakarta Sans", Arial, sans-serif';
         ctx.textAlign = 'center';
@@ -1088,7 +1081,6 @@ service cloud.firestore {
         ctx.fillStyle = '#ffffff';
         ctx.fillText('PRASHANT', 256, 308);
 
-        // White download tray icon on left
         ctx.fillStyle = '#ffffff';
         ctx.beginPath();
         ctx.moveTo(108, 330);
@@ -1104,7 +1096,6 @@ service cloud.firestore {
         ctx.fillRect(131, 366, 7, 16);
         ctx.fillRect(90, 377, 48, 6);
 
-        // STORE cyan brush typography
         const storeGrad = ctx.createLinearGradient(140, 340, 390, 390);
         storeGrad.addColorStop(0, '#00d2ff');
         storeGrad.addColorStop(1, '#38bdf8');
@@ -1113,7 +1104,6 @@ service cloud.firestore {
         ctx.fillText('STORE', 272, 382);
         ctx.restore();
 
-        // Movie clapperboard icon on right
         ctx.save();
         ctx.translate(418, 354);
         ctx.rotate(-0.17);
@@ -1132,13 +1122,11 @@ service cloud.firestore {
         ctx.fill();
         ctx.restore();
 
-        // Tagline
         ctx.fillStyle = '#f8fafc';
         ctx.font = '700 14px Inter, Arial, sans-serif';
         ctx.textAlign = 'center';
         ctx.fillText('APPS • MOVIES • GAMES • DOWNLOADS', 256, 416);
 
-        // Star divider
         ctx.strokeStyle = 'rgba(255,255,255,0.65)';
         ctx.lineWidth = 1.5;
         ctx.beginPath();
@@ -1161,7 +1149,6 @@ service cloud.firestore {
         ctx.closePath();
         ctx.fill();
 
-        // Cursive slogan
         ctx.font = 'italic 23px Georgia, serif';
         ctx.fillStyle = '#ffffff';
         ctx.fillText('Download Freely...', 256, 468);
@@ -1441,7 +1428,7 @@ service cloud.firestore {
       isAdmin: false,
       activeAdminTab: 'add',
       formScreenshots: [],
-      cloudState: 'connecting', // 'connecting' | 'live' | 'permission-error' | 'offline'
+      cloudState: 'connecting',
       cloudErrorMsg: '',
       hasRemoteItems: false
     };
@@ -1466,7 +1453,7 @@ service cloud.firestore {
         }
         if (banner) banner.classList.add('hidden');
         if (publicDot) publicDot.className = 'w-2 h-2 rounded-full bg-emerald-400 animate-pulse';
-        if (publicLabel) publicLabel.textContent = 'Direct Google Drive Links • Live Cloud Catalog';
+        if (publicLabel) publicLabel.textContent = 'Direct Links • Live Cloud Catalog';
       } else if (store.cloudState === 'permission-error') {
         if (badge) {
           badge.className = 'px-2.5 py-0.5 rounded-full bg-amber-500/15 border border-amber-500/40 text-amber-300 text-[11px] font-semibold';
@@ -1520,7 +1507,6 @@ service cloud.firestore {
     async function saveItemToFirestore(item) {
       if (!firestoreDb) return false;
       try {
-        // Ensure payload stays safely under Firestore's 1MB limit
         const cleanItem = {
           ...item,
           screenshots: Array.isArray(item.screenshots) ? item.screenshots.slice(0, 6) : []
@@ -1589,7 +1575,6 @@ service cloud.firestore {
         return;
       }
 
-      // Real-time listener on `items` collection
       onSnapshot(
         collection(firestoreDb, 'items'),
         async (snapshot) => {
@@ -1620,7 +1605,6 @@ service cloud.firestore {
         }
       );
 
-      // Real-time listener on `settings/global` document
       onSnapshot(
         doc(firestoreDb, 'settings', 'global'),
         async (docSnap) => {
@@ -2133,7 +2117,7 @@ service cloud.firestore {
               <svg class="w-5 h-5 text-blue-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
               </svg>
-              <span>Direct Google Drive Download Links</span>
+              <span>Direct Download Links</span>
             </h3>
             <span class="text-[11px] text-emerald-400 font-medium">No Registration • Direct Link</span>
           </div>
@@ -2368,50 +2352,38 @@ service cloud.firestore {
     }
 
     /**
-     * 11. GOOGLE DRIVE LINK VALIDATION & IMAGE UPLOAD / COMPRESSION
+     * 11. DIRECT DOWNLOAD LINK VALIDATION (ANY VALID URL) & IMAGE UPLOAD
      */
-    function validateGoogleDriveUrl(rawUrl) {
+    function validateDirectDownloadUrl(rawUrl) {
       const trimmed = String(rawUrl || '').trim();
       if (!trimmed) {
-        return { valid: false, error: 'Google Drive URL cannot be empty.' };
+        return { valid: false, error: 'Download URL cannot be empty.' };
       }
 
       let normalized = trimmed;
-      if (!/^https?:\/\//i.test(normalized)) {
+      if (!/^[a-zA-Z][a-zA-Z0-9+.-]*:\/\//.test(normalized)) {
         normalized = 'https://' + normalized;
       }
 
       try {
         const parsed = new URL(normalized);
-        const host = parsed.hostname.toLowerCase();
-        const isDriveHost =
-          host === 'drive.google.com' ||
-          host.endsWith('.drive.google.com') ||
-          host === 'docs.google.com' ||
-          host.endsWith('.docs.google.com');
-
-        if (!isDriveHost) {
+        if (!['http:', 'https:'].includes(parsed.protocol)) {
           return {
             valid: false,
-            error: 'Please enter a valid Google Drive or Google Docs sharing link (drive.google.com or docs.google.com).'
+            error: 'Please enter a valid http:// or https:// direct download link.'
+          };
+        }
+        if (!parsed.hostname || !parsed.hostname.includes('.')) {
+          return {
+            valid: false,
+            error: 'Please enter a complete domain URL (e.g., https://example.com/file).'
           };
         }
 
-        const pathname = parsed.pathname || '';
-        const hasFilePath = pathname.includes('/file/d/') || pathname.includes('/folders/') || pathname.includes('/open');
-        const hasIdParam = parsed.searchParams.has('id');
-
-        if (!hasFilePath && !hasIdParam) {
-          return {
-            valid: false,
-            error: 'Google Drive URL must point to a file (/file/d/<id>), folder (/folders/<id>), or ?id=<id> link.'
-          };
-        }
-
-        // Preserve exact original URL string entered by admin verbatim
-        return { valid: true, url: trimmed };
+        // Return normalized URL with valid scheme so anchor href always opens properly
+        return { valid: true, url: /^https?:\/\//i.test(trimmed) ? trimmed : normalized };
       } catch (_) {
-        return { valid: false, error: 'Malformed URL. Please paste a complete Google Drive sharing link.' };
+        return { valid: false, error: 'Malformed URL. Please paste a valid direct download link.' };
       }
     }
 
@@ -2430,10 +2402,10 @@ service cloud.firestore {
       row.className = 'drive-link-row grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-center bg-navy-900/80 p-3 rounded-xl border border-slate-800';
       row.innerHTML = `
         <div class="sm:col-span-4">
-          <input type="text" value="${escapeHtml(labelVal)}" placeholder="Label (e.g., 1080p / APK 64-bit)" class="drive-label-input w-full px-3 py-2 rounded-lg bg-navy-950 border border-slate-700 text-xs text-white focus:outline-none focus:border-blue-500" />
+          <input type="text" value="${escapeHtml(labelVal)}" placeholder="Label (e.g., 1080p / APK 64-bit / Direct)" class="drive-label-input w-full px-3 py-2 rounded-lg bg-navy-950 border border-slate-700 text-xs text-white focus:outline-none focus:border-blue-500" />
         </div>
         <div class="sm:col-span-7">
-          <input type="text" value="${escapeHtml(urlVal)}" placeholder="https://drive.google.com/file/d/.../view?usp=drivesdk" class="drive-url-input w-full px-3 py-2 rounded-lg bg-navy-950 border border-slate-700 text-xs font-mono text-white focus:outline-none focus:border-blue-500" />
+          <input type="text" value="${escapeHtml(urlVal)}" placeholder="https://... (Paste any Direct Download Link)" class="drive-url-input w-full px-3 py-2 rounded-lg bg-navy-950 border border-slate-700 text-xs font-mono text-white focus:outline-none focus:border-blue-500" />
         </div>
         <div class="sm:col-span-1 flex justify-end">
           <button type="button" onclick="removeDownloadLinkRow(this)" aria-label="Remove Link" class="p-2 rounded-lg bg-red-500/15 hover:bg-red-500/25 text-red-400 text-xs font-bold">
@@ -2485,7 +2457,6 @@ service cloud.firestore {
             }
             ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
             let compressed = canvas.toDataURL('image/jpeg', quality);
-            // Keep base64 payload safely compact (< 220KB) for Firestore 1MB doc limit
             if (compressed.length > 240000) {
               compressed = canvas.toDataURL('image/jpeg', 0.55);
             }
@@ -2506,9 +2477,7 @@ service cloud.firestore {
           const sRef = storageRef(firebaseStorage, path);
           await uploadString(sRef, dataUrl, 'data_url');
           return await getDownloadURL(sRef);
-        } catch (_) {
-          // Fallback cleanly to compressed data URL when Firebase Storage rules are restricted
-        }
+        } catch (_) {}
       }
       return dataUrl;
     }
@@ -2603,7 +2572,7 @@ service cloud.firestore {
       const linksContainer = document.getElementById('downloadLinksContainer');
       if (linksContainer) {
         linksContainer.innerHTML = '';
-        window.addDownloadLinkRow('Direct Google Drive Download', '');
+        window.addDownloadLinkRow('Direct Download', '');
       }
       window.handleTypeFieldVisibility();
     };
@@ -2668,7 +2637,7 @@ service cloud.firestore {
             : `Direct Game Download${linkRows.length > 1 ? ` (${i + 1})` : ''}`;
         const label = rawLabel || defaultLabel;
         const rawUrl = linkRows[i].querySelector('.drive-url-input').value;
-        const check = validateGoogleDriveUrl(rawUrl);
+        const check = validateDirectDownloadUrl(rawUrl);
         if (!check.valid) {
           const msg = `Link #${i + 1}: ${check.error}`;
           if (errBox) {
@@ -2821,7 +2790,7 @@ service cloud.firestore {
               <img src="${escapeHtml(item.coverUrl)}" onerror="this.onerror=null;this.src='${FALLBACK_LOGO_SVG_URI}';" class="w-11 h-11 rounded-xl object-cover border border-slate-700 shrink-0" />
               <div class="min-w-0">
                 <p class="font-semibold text-white truncate max-w-[200px]">${escapeHtml(item.title)}</p>
-                <p class="text-[11px] text-slate-400">${escapeHtml(item.fileSize)} • ${item.downloadLinks?.length || 0} Drive link(s)</p>
+                <p class="text-[11px] text-slate-400">${escapeHtml(item.fileSize)} • ${item.downloadLinks?.length || 0} Direct link(s)</p>
               </div>
             </div>
           </td>
@@ -3082,12 +3051,12 @@ service cloud.firestore {
         title.textContent = `About ${siteName}`;
         content.innerHTML = `
           <p><strong>${siteName}</strong> is a modern digital catalog built for fast, clutter-free discovery of Android applications, HD movies, and games.</p>
-          <p>Every download button connects directly to the uploader's verified Google Drive file or folder link—eliminating fake download buttons, intermediate ad walls, and mandatory account signups.</p>
+          <p>Every download button connects directly to the uploader's verified direct download link—eliminating fake download buttons, intermediate ad walls, and mandatory account signups.</p>
         `;
       } else if (section === 'contact') {
         title.textContent = 'Contact & Support';
         content.innerHTML = `
-          <p>Need to report a broken Google Drive link, request a release, or submit a support inquiry?</p>
+          <p>Need to report a broken download link, request a release, or submit a support inquiry?</p>
           <div class="p-3.5 rounded-2xl bg-navy-950 border border-slate-800 font-mono text-xs text-blue-300">
             Support Email: support@prashantstore.app
           </div>
@@ -3097,7 +3066,7 @@ service cloud.firestore {
         title.textContent = 'Privacy Policy';
         content.innerHTML = `
           <p><strong>Zero Visitor Tracking:</strong> Visitors can browse and download from ${siteName} without creating an account or submitting personal information.</p>
-          <p><strong>External Google Drive Links:</strong> Files are hosted externally on Google Drive and governed by Google Drive's sharing permissions and terms of service.</p>
+          <p><strong>External Direct Links:</strong> Files are hosted externally on trusted servers and governed by their respective sharing permissions and terms of service.</p>
         `;
       }
       modal.classList.remove('hidden');
@@ -3137,4 +3106,3 @@ service cloud.firestore {
   </script>
 </body>
 </html>
-```
